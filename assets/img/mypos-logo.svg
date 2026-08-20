@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Placeholder myPOS logo (24x24, orange rounded square with "m").
+    Not the official myPOS brand mark - replace with an approved SVG
+    before shipping to production. A future hook may let merchants
+    swap it via a filter (e.g. pay4all_for_mypos_logo_url).
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="myPOS">
+    <rect x="0" y="0" width="24" height="24" rx="5" ry="5" fill="#e6560a"/>
+    <text x="12" y="17" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#ffffff">m</text>
+</svg>
