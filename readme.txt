@@ -2,9 +2,9 @@
 Contributors: pay4all
 Tags: mypos, payment, woocommerce, gateway, checkout
 Requires at least: 5.9
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,7 +54,19 @@ This service is provided by myPOS World Ltd:
 
 The plugin makes no other network calls (no analytics, no license server, no third-party proxy).
 
+== Screenshots ==
+
+1. Wizard step 1 - paste your myPOS **Configuration Pack** (or start with the bundled demo pack) to try the gateway safely.
+2. Wizard step 2 - tick the **myPOS payment methods** you want to expose at checkout (Visa, Mastercard, Maestro, PayPal, Klarna, SEPA, TWINT, and more).
+3. Wizard step 3 - configure the WooCommerce and Pay4All Shop **order statuses** applied after a successful, refunded or failed myPOS payment.
+4. Wizard step 4 - **summary** of the active configuration ; delete or replace the Configuration Pack in one click.
+5. Help page - step-by-step guide plus links to the myPOS documentation.
+
 == Changelog ==
+
+= 1.1.0 =
+* Fixed Terms of service and Privacy policy URLs to point at their direct (non-redirecting) location on mypos.com.
+* Cleaned up plugin bootstrap for the WordPress.org Plugin Directory (translation loading + header).
 
 = 1.0.0 =
 * Initial release.
@@ -64,6 +76,9 @@ The plugin makes no other network calls (no analytics, no license server, no thi
 * French, German, Italian and English translations bundled.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Directory-compliance fixes ; no functional changes.
 
 = 1.0.0 =
 Initial release. Free, no license, no subscription.

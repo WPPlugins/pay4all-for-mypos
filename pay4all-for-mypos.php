@@ -2,13 +2,14 @@
 /**
  * Plugin Name: Pay4All for myPOS
  * Description: Adds myPOS Virtual as a payment gateway for WooCommerce and Pay4All Shop. Paste your myPOS Configuration Pack (or use the shared demo pack for testing), pick the payment methods and go. Free, no license, no subscription. myPOS is a trademark of myPOS World Ltd; this plugin is an independent integration and is not affiliated with myPOS.
- * Version:     1.0.0
+ * Version:     1.1.0
  * Author:      Pay4All
  * Author URI:  https://pay4all.net/
  * Text Domain: pay4all-for-mypos
+ * Domain Path: /languages
  * Requires at least: 5.9
  * Requires PHP: 7.4
- * Tested up to: 7.0
+ * Tested up to: 7.1
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */

@@ -1,0 +1,963 @@
+# Translation template for pay4all-for-mypos.
+# Copyright (C) 2026 Pay4All
+# This file is distributed under the same license as the plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: Pay4All for myPOS\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: pay4all-for-mypos/tools/build-po-mo.php\n"
+
+#: src/Backend/ConfigPage.php:261
+msgid "Cards (Visa, Mastercard, Amex...)"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:262
+msgid "iDEAL"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:263
+msgid "TWINT"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:264
+msgid "IRIS"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:265
+msgid "Satispay"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:266
+msgid "All methods (myPOS decides the layout)"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:325
+msgid "Processing / In preparation"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:327
+#: src/Backend/WizardPage.php:358
+msgid "On hold"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:334
+#: src/Backend/ConfigPage.php:342
+#: src/Backend/WizardPage.php:363
+#: src/Backend/WizardPage.php:367
+msgid "Pending payment"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:335
+#: src/Backend/WizardPage.php:364
+msgid "Failed"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:343
+#: src/Backend/WizardPage.php:368
+msgid "Cancelled"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:449
+msgid "Operating mode"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:451
+msgid "Flip this switch to production to accept real payments. Your Test Pack remains saved and you can switch back to test mode at any time without re-pasting it."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:455
+msgid "Test mode locked."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:456
+msgid "No production Pack is configured - the plugin can only operate in Test mode. Add your production Pack in the wizard to enable the Production switch."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:473
+#: src/Backend/KeysGuidePage.php:111
+#: src/Backend/KeysGuidePage.php:198
+msgid "Production"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:475
+msgid "Toggle production / test"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:485
+#: src/Backend/KeysGuidePage.php:111
+#: src/Backend/KeysGuidePage.php:198
+msgid "Test"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:489
+msgid "Switch"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:516
+#: src/Checkout/MyposGateway.php:39
+msgid "Pay4All for myPOS"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:530
+msgid "Configuration"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:536
+#, php-format
+msgid "The full configuration (Pack test, Pack production, payment methods, order statuses) lives in the %s."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:539
+msgid "installation wizard"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:545
+#: src/Backend/WcSettings.php:69
+msgid "Open the wizard"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:571
+msgid "Complete the installation wizard before switching the operating mode."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:584
+msgid "Unable to switch to production: paste your production Pack in the wizard first."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:592
+msgid "Pay4All for myPOS is now in production. Real payments are active."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:593
+msgid "Pay4All for myPOS is back in test mode. No real payments are being collected."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:619
+#, php-format
+msgid "Paste the %s Pack first before testing the connection."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:620
+#: src/Backend/WizardPage.php:671
+msgid "production"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:620
+#: src/Backend/WizardPage.php:671
+msgid "test"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:627
+msgid "Test connection endpoint stubbed (will call myPOS IPC in Batch 3)."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:653
+msgid "Payment methods saved."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:711
+msgid "Settings saved."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:748
+#: src/Backend/WizardPage.php:824
+#: src/Integrations/FormOrderRefund.php:240
+msgid "Permission denied."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:752
+#: src/Integrations/FormOrderRefund.php:244
+msgid "Invalid nonce."
+msgstr ""
+
+#: src/Backend/ConfigPage.php:90
+msgid "New"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:91
+msgid "Processing"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:92
+msgid "Awaiting pickup"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:93
+msgid "Shipped"
+msgstr ""
+
+#: src/Backend/ConfigPage.php:94
+#: src/Backend/ConfigPage.php:326
+#: src/Backend/WizardPage.php:360
+msgid "Completed"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:117
+msgid "Real cash-in - requires an active myPOS merchant account."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:118
+msgid "Payment simulation - no real amount is charged."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:127
+#: src/Backend/KeysGuidePage.php:258
+msgid "Before you start"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:134
+#, php-format
+msgid "Log in to %s. Test Packs are issued instantly from the developer portal ; Production Packs require an approved myPOS merchant account with a verified IBAN."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:143
+msgid "The test Pack lets you simulate payments without collecting real money. Ideal for validating your integration end-to-end."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:147
+msgid "The production Pack is used to accept real payments. Keep it strictly confidential - it contains your merchant private key."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:156
+msgid "How to retrieve your Production Pack"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:157
+msgid "How to retrieve your Test Pack"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:167
+#, php-format
+msgid "Follow the visual steps below, then paste the Pack into %s."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:170
+msgid "Pay4All myPOS -> Settings"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:177
+#: src/Backend/KeysGuidePage.php:287
+msgid "Screenshots unavailable for your language."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:183
+#, php-format
+msgid "No file %1$s_1.png found in %2$s."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:197
+#, php-format
+msgid "Step %2$d - retrieve the %1$s Pack in the myPOS portal"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:207
+#: src/Backend/KeysGuidePage.php:311
+#, php-format
+msgid "Step %d"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:223
+msgid "I have my Pack, go to Settings"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:248
+msgid "Guide"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:251
+msgid "Choose which methods appear at the myPOS payment page."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:261
+msgid "Unlike other processors, myPOS activates payment methods at the store level (myPOS portal), not from your website. The wizard step 3 only picks which of the activated methods appear on the checkout page - selecting a method that is not enabled on the myPOS side will simply hide it."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:264
+msgid "Tip: pick \"all methods\" if you want myPOS to decide the layout - the customer sees every method activated on your store."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:269
+msgid "How to enable payment methods on myPOS"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:277
+#, php-format
+msgid "Open %s in a new tab and follow the visual steps below."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:293
+#, php-format
+msgid "No file pay_1.png found in %s."
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:305
+#, php-format
+msgid "Step %d - enable payment methods on the myPOS portal"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:325
+msgid "Go to step 3 of the wizard"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:328
+msgid "Go to Settings"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:62
+#: src/Bootstrap.php:222
+#: src/Bootstrap.php:223
+msgid "myPOS help"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:71
+#: src/Backend/WizardPage.php:146
+msgid "Production Pack"
+msgstr ""
+
+#: src/Backend/KeysGuidePage.php:75
+msgid "Configure payment methods"
+msgstr ""
+
+#: src/Backend/SchemaMigrator.php:197
+msgid "Database update successful."
+msgstr ""
+
+#: src/Backend/SchemaMigrator.php:72
+msgid "Please update the database of the Pay4All for myPOS plugin."
+msgstr ""
+
+#: src/Backend/SchemaMigrator.php:81
+msgid "Update now"
+msgstr ""
+
+#: src/Backend/SchemaMigrator.php:86
+msgid "The Pay4All for myPOS database update is in progress. The update is complete when this message disappears."
+msgstr ""
+
+#: src/Backend/WcSettings.php:32
+#: src/Backend/WcSettings.php:33
+#: src/Backend/WcSettings.php:54
+msgid "Configure myPOS"
+msgstr ""
+
+#: src/Backend/WcSettings.php:60
+#, php-format
+msgid "The myPOS configuration lives in the %s."
+msgstr ""
+
+#: src/Backend/WcSettings.php:63
+msgid "Pay4All myPOS wizard"
+msgstr ""
+
+#: src/Backend/WizardPage.php:122
+msgid "Pay4All for myPOS installation wizard"
+msgstr ""
+
+#: src/Backend/WizardPage.php:147
+msgid "Payment methods"
+msgstr ""
+
+#: src/Backend/WizardPage.php:148
+msgid "Order"
+msgstr ""
+
+#: src/Backend/WizardPage.php:149
+msgid "Status"
+msgstr ""
+
+#: src/Backend/WizardPage.php:190
+msgid "Your Production Pack"
+msgstr ""
+
+#: src/Backend/WizardPage.php:192
+msgid "The Production Pack is used to accept real payments. Available in the myPOS merchant portal after your account has been approved and your IBAN verified."
+msgstr ""
+
+#: src/Backend/WizardPage.php:201
+#, php-format
+msgid "Need help finding your Pack? Check the step-by-step %1$s or open %2$s directly."
+msgstr ""
+
+#: src/Backend/WizardPage.php:204
+#: src/Backend/WizardPage.php:299
+msgid "visual tutorial"
+msgstr ""
+
+#: src/Backend/WizardPage.php:214
+msgid "Pack saved."
+msgstr ""
+
+#: src/Backend/WizardPage.php:218
+#, php-format
+msgid "Store ID %1$s / Wallet %2$s / Key index %3$s."
+msgstr ""
+
+#: src/Backend/WizardPage.php:226
+msgid "Paste a new Pack below to replace it, or leave the field empty to keep the saved Pack."
+msgstr ""
+
+#: src/Backend/WizardPage.php:233
+msgid "Configuration Pack (base64)"
+msgstr ""
+
+#: src/Backend/WizardPage.php:264
+msgid "Skip - Test mode only"
+msgstr ""
+
+#: src/Backend/WizardPage.php:267
+#: src/Backend/WizardPage.php:330
+#: src/Backend/WizardPage.php:478
+msgid "Save and continue"
+msgstr ""
+
+#: src/Backend/WizardPage.php:285
+msgid "Payment methods to enable at checkout"
+msgstr ""
+
+#: src/Backend/WizardPage.php:287
+msgid "Tick the payment methods you want to offer to your customers on the myPOS payment page."
+msgstr ""
+
+#: src/Backend/WizardPage.php:296
+#, php-format
+msgid "Need help configuring your payment methods on myPOS? Read the %s."
+msgstr ""
+
+#: src/Backend/WizardPage.php:307
+msgid "Note:"
+msgstr ""
+
+#: src/Backend/WizardPage.php:308
+msgid "On the myPOS side, \"All methods\" overrides any individual method selection - the myPOS payment page will display every method activated on your store, regardless of the other checkboxes below."
+msgstr ""
+
+#: src/Backend/WizardPage.php:328
+#: src/Backend/WizardPage.php:476
+msgid "Previous step"
+msgstr ""
+
+#: src/Backend/WizardPage.php:359
+msgid "In progress"
+msgstr ""
+
+#: src/Backend/WizardPage.php:386
+msgid "Pay4All Shop order status"
+msgstr ""
+
+#: src/Backend/WizardPage.php:388
+msgid "Choose the status the Pay4All Shop order should switch to as soon as the myPOS payment is confirmed."
+msgstr ""
+
+#: src/Backend/WizardPage.php:392
+#: src/Backend/WizardPage.php:421
+msgid "Order containing at least one physical product"
+msgstr ""
+
+#: src/Backend/WizardPage.php:398
+msgid "As soon as a single physical product is present, the order must be prepared and shipped before being marked as completed."
+msgstr ""
+
+#: src/Backend/WizardPage.php:402
+msgid "Order containing only virtual products or tickets"
+msgstr ""
+
+#: src/Backend/WizardPage.php:408
+msgid "Applied only when every product in the order is virtual or a ticket. No logistical preparation is required, the order can be completed automatically."
+msgstr ""
+
+#: src/Backend/WizardPage.php:415
+msgid "WooCommerce order status"
+msgstr ""
+
+#: src/Backend/WizardPage.php:417
+msgid "Sets which status the WooCommerce order moves to as soon as the myPOS payment is confirmed, based on product type and transaction outcome."
+msgstr ""
+
+#: src/Backend/WizardPage.php:427
+msgid "Recommended: \"In progress\" (the product needs to be shipped)."
+msgstr ""
+
+#: src/Backend/WizardPage.php:431
+msgid "Order containing only virtual / downloadable products"
+msgstr ""
+
+#: src/Backend/WizardPage.php:437
+msgid "Recommended: \"Completed\" (nothing to ship, the customer accesses the product right away)."
+msgstr ""
+
+#: src/Backend/WizardPage.php:441
+msgid "Deferred payment - awaiting confirmation"
+msgstr ""
+
+#: src/Backend/WizardPage.php:450
+msgid "Payment failed"
+msgstr ""
+
+#: src/Backend/WizardPage.php:459
+msgid "Payment cancelled"
+msgstr ""
+
+#: src/Backend/WizardPage.php:471
+msgid "This tab will appear as soon as a compatible plugin is installed (Pay4All Shop or WooCommerce)."
+msgstr ""
+
+#: src/Backend/WizardPage.php:520
+msgid "Delete"
+msgstr ""
+
+#: src/Backend/WizardPage.php:534
+msgid "Configuration status"
+msgstr ""
+
+#: src/Backend/WizardPage.php:536
+msgid "Steps summary. Complete the configuration to enable the \"Operating mode\" switch above."
+msgstr ""
+
+#: src/Backend/WizardPage.php:543
+msgid "Production Pack saved"
+msgstr ""
+
+#: src/Backend/WizardPage.php:545
+msgid "Delete the saved Production Pack? The stored Pack will be removed. The plugin will fall back to Test mode."
+msgstr ""
+
+#: src/Backend/WizardPage.php:549
+#, php-format
+msgid "%d payment method selected"
+msgid_plural "%d payment methods selected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Backend/WizardPage.php:552
+msgid "Order statuses configured (physical / virtual)"
+msgstr ""
+
+#: src/Backend/WizardPage.php:571
+msgid "Configuration complete."
+msgstr ""
+
+#: src/Backend/WizardPage.php:572
+msgid "You can now flip the \"Operating mode\" switch above."
+msgstr ""
+
+#: src/Backend/WizardPage.php:582
+msgid "Finish configuration"
+msgstr ""
+
+#: src/Backend/WizardPage.php:588
+msgid "One or more steps are incomplete. Go back through the steps marked X to complete them."
+msgstr ""
+
+#: src/Backend/WizardPage.php:621
+msgid "Production Pack skipped. The plugin will operate in Test mode only until you add it later."
+msgstr ""
+
+#: src/Backend/WizardPage.php:636
+msgid "No production Pack provided - continuing in Test-only mode."
+msgstr ""
+
+#: src/Backend/WizardPage.php:640
+msgid "Production Pack preserved."
+msgstr ""
+
+#: src/Backend/WizardPage.php:644
+msgid "Test Pack preserved."
+msgstr ""
+
+#: src/Backend/WizardPage.php:651
+msgid "The Configuration Pack is invalid. Expected a base64-encoded JSON with sid, cn, pk, pc and idx."
+msgstr ""
+
+#: src/Backend/WizardPage.php:658
+#, php-format
+msgid "The Pack could not be saved: %s"
+msgstr ""
+
+#: src/Backend/WizardPage.php:676
+#, php-format
+msgid "%s Pack saved."
+msgstr ""
+
+#: src/Backend/WizardPage.php:697
+#, php-format
+msgid "%d payment method selected."
+msgid_plural "%d payment methods selected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Backend/WizardPage.php:752
+msgid "Order statuses saved."
+msgstr ""
+
+#: src/Backend/WizardPage.php:758
+msgid "Wizard finished - the \"Operating mode\" switch is now active."
+msgstr ""
+
+#: src/Backend/WizardPage.php:764
+msgid "Wizard reset."
+msgstr ""
+
+#: src/Backend/WizardPage.php:788
+msgid "Unknown credential to delete."
+msgstr ""
+
+#: src/Backend/WizardPage.php:797
+msgid "Production Pack deleted. The plugin is back in Test mode."
+msgstr ""
+
+#: src/Backend/WizardPage.php:801
+msgid "Pending payments flush endpoint stubbed (will run the DB truncation in Batch 3)."
+msgstr ""
+
+#: src/Blocks/MyposBlocksMethod.php:82
+#: src/Checkout/MyposGateway.php:50
+#: src/Checkout/MyposGateway.php:79
+msgid "Card / TWINT (myPOS)"
+msgstr ""
+
+#: src/Blocks/MyposBlocksMethod.php:83
+msgid "Secure payment via myPOS. You will be redirected to complete your order."
+msgstr ""
+
+#: src/Bootstrap.php:126
+#, php-format
+msgid "Pay4All for myPOS requires %s or WooCommerce to be installed."
+msgstr ""
+
+#: src/Bootstrap.php:199
+msgid "Pay4All myPOS"
+msgstr ""
+
+#: src/Bootstrap.php:213
+#: src/Bootstrap.php:214
+#: src/Bootstrap.php:270
+msgid "Settings"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:126
+msgid "myPOS"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:141
+#: src/Checkout/MyposGateway.php:170
+#: src/Checkout/MyposGateway.php:227
+#: src/Integrations/FormOrderRefund.php:255
+msgid "Order not found."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:145
+msgid "Awaiting myPOS payment (redirect pending)."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:179
+msgid "Unable to prepare the myPOS payment. Please contact the shop owner."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:189
+msgid "Redirecting to myPOS..."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:190
+#: src/Integrations/Pay4AllForm.php:315
+msgid "Continue to myPOS"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:205
+msgid "JavaScript is disabled - please click the button below to continue."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:239
+msgid "No myPOS transaction reference on this order. The refund must be issued from the myPOS dashboard."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:244
+msgid "Invalid refund amount."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:256
+#, php-format
+msgid "Pay4All for myPOS: refund %1$s %2$s processed (ref %3$s) - reason: %4$s"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:264
+#, php-format
+msgid "Pay4All for myPOS: refund %1$s %2$s processed (ref %3$s)."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:275
+#: src/Integrations/FormOrderRefund.php:293
+msgid "Unknown error"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:278
+#, php-format
+msgid "Pay4All for myPOS: refund failed (%s)."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:40
+msgid "Payment via myPOS Checkout (card, iDEAL, TWINT, Satispay depending on your configuration). The customer is redirected to a secure page hosted by myPOS and returns to the WooCommerce thank-you page."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:51
+#: src/Checkout/MyposGateway.php:86
+msgid "Pay securely."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:70
+msgid "Enable / Disable"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:72
+msgid "Enable Pay4All for myPOS at checkout"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:76
+msgid "Title at checkout"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:78
+msgid "The title the customer sees at checkout."
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:83
+msgid "Description"
+msgstr ""
+
+#: src/Checkout/MyposGateway.php:85
+msgid "Text displayed below the title at checkout."
+msgstr ""
+
+#: src/Checkout/PendingPaymentsManager.php:188
+msgid "Pay4All for myPOS: no myPOS notification received within 24 hours - cancelling."
+msgstr ""
+
+#: src/Checkout/ReturnHandler.php:111
+msgid "Pay4All for myPOS: customer cancelled at myPOS (URL_Cancel)."
+msgstr ""
+
+#: src/Checkout/ReturnHandler.php:117
+msgid "Payment cancelled. You can pick another method to complete your order."
+msgstr ""
+
+#: src/Checkout/ReturnHandler.php:92
+msgid "Pay4All for myPOS: customer returned from myPOS (URL_OK). Waiting for server notification."
+msgstr ""
+
+#: src/Checkout/WebhookHandler.php:244
+#, php-format
+msgid "Pay4All for myPOS: payment confirmed (%s)."
+msgstr ""
+
+#: src/Checkout/WebhookHandler.php:283
+msgid "Pay4All for myPOS: payment declined by gateway."
+msgstr ""
+
+#: src/Checkout/WebhookHandler.php:310
+msgid "Pay4All for myPOS: customer cancelled the payment."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:103
+msgid "Unable to refund: no myPOS transaction reference (IPC_Trnref) is stored on this order. Issue the refund directly from the myPOS merchant portal."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:110
+msgid "The full order amount has already been refunded."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:121
+#, php-format
+msgid "The refund is processed directly by myPOS. Leave the field empty to refund the remaining balance (%1$s %2$s) or enter a smaller amount."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:132
+msgid "Amount to refund"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:140
+msgid "remaining"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:143
+msgid "Reason (optional)"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:149
+msgid "e.g.: damaged item, customer cancellation..."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:155
+msgid "Confirm the refund? This action is irreversible on the myPOS side."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:156
+msgid "Refund via myPOS"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:160
+msgid "IPC_Trnref:"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:174
+msgid "Refund history"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:178
+msgid "Date"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:179
+msgid "Amount"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:180
+msgid "Reason"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:198
+msgid "Refunded total"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:206
+#, php-format
+msgid "%1$s remaining out of %2$s"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:260
+msgid "No myPOS transaction reference found on this order."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:271
+msgid "The full amount has already been refunded."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:296
+#, php-format
+msgid "myPOS refund failed: %s"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:301
+#, php-format
+msgid "The refund failed: %s"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:328
+#, php-format
+msgid "myPOS refund %1$s - %2$s - reason: %3$s"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:335
+#, php-format
+msgid "myPOS refund %1$s - %2$s."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:342
+msgid "Refund processed. The order is now fully refunded."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:345
+#, php-format
+msgid "Refund processed successfully (%s)."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:65
+msgid "myPOS refund"
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:88
+msgid "This order has been fully refunded."
+msgstr ""
+
+#: src/Integrations/FormOrderRefund.php:96
+msgid "myPOS refunds are only allowed on orders whose payment status is « paid » or « partially refunded »."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:112
+msgid "Pay by card, TWINT, iDEAL or Satispay. You will be redirected to a secure page hosted by myPOS."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:132
+msgid "Pay by myPOS"
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:137
+msgid "Card"
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:139
+msgid "Card + iDEAL"
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:143
+msgid "All methods available at myPOS"
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:174
+msgid "Pay4All for myPOS: order not found."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:185
+msgid "Pay4All for myPOS: total amount is zero or negative."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:201
+msgid "Pay4All for myPOS: missing myPOS Configuration Pack."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:219
+msgid "Pay4All for myPOS: unable to sign the payment request."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:277
+msgid "Invalid or expired payment link."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:282
+msgid "Payment session expired. Please restart the order from the checkout."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:301
+msgid "Redirecting to myPOS"
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:308
+msgid "Redirecting you to the secure myPOS payment page..."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:314
+msgid "JavaScript is disabled. Click the button below to continue to myPOS."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:631
+#, php-format
+msgid "%1$s - myPOS payment confirmed (%2$s)."
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:633
+msgid "no id"
+msgstr ""
+
+#: src/Integrations/Pay4AllForm.php:650
+#, php-format
+msgid "myPOS payment failed - %s."
+msgstr ""
+
+#: src/Support/Cipher.php:30
+#: src/Support/Cipher.php:61
+msgid "The constant LOGGED_IN_KEY is missing."
+msgstr ""
+
+#: src/Support/Cipher.php:34
+#: src/Support/Cipher.php:65
+msgid "The constant LOGGED_IN_SALT is missing."
+msgstr ""
+
+#: src/Support/Cipher.php:38
+#: src/Support/Cipher.php:69
+msgid "OpenSSL not activated."
+msgstr ""
+
+#: src/Support/WpBridge.php:26
+msgid "Upload"
+msgstr ""

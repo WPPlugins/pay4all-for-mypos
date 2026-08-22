@@ -104,13 +104,20 @@ class Bootstrap
 
     public function on_plugins_loaded()
     {
-        // Translation loading : WordPress 4.6+ auto-loads .mo files for
-        // plugins hosted on wordpress.org (from /wp-content/languages/
-        // plugins/{textdomain}-{locale}.mo) as soon as the textdomain
-        // is first used, so an explicit load_plugin_textdomain() call
-        // is no longer needed here. Removed to comply with the Plugin
-        // Directory review guideline (translations are managed via
-        // translate.wordpress.org for hosted plugins).
+        // Load the .mo files bundled under /languages/ so the plugin's
+        // shipped FR / DE / IT translations are available immediately
+        // after install (before translate.wordpress.org community
+        // contributions catch up). WordPress core auto-loads from
+        // /wp-content/languages/plugins/ once translate.wordpress.org
+        // publishes, but that only kicks in for locales that have been
+        // manually translated by a community contributor — hence the
+        // explicit call here as a safety net for our first-party langs.
+        // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- intentional : ships our own FR/DE/IT .mo files as a safety net until translate.wordpress.org catches up.
+        load_plugin_textdomain(
+            'pay4all-for-mypos',
+            false,
+            dirname( plugin_basename( PAY4ALL_FOR_MYPOS_PLUGIN_FILE ) ) . '/languages'
+        );
 
         defined( 'PAY4ALL_FOR_MYPOS_WC_ACTIVE' ) || define( 'PAY4ALL_FOR_MYPOS_WC_ACTIVE', class_exists( 'woocommerce' ) );
 
@@ -232,6 +239,15 @@ class Bootstrap
             $cap,
             \Pay4AllForMypos\Backend\KeysGuidePage::SLUG,
             [ '\\Pay4AllForMypos\\Backend\\KeysGuidePage', 'render' ]
+        );
+
+        add_submenu_page(
+            \Pay4AllForMypos\Backend\WizardPage::SLUG,
+            __( 'Add-ons', 'pay4all-for-mypos' ),
+            __( 'Add-ons', 'pay4all-for-mypos' ),
+            $cap,
+            \Pay4AllForMypos\Backend\AddOnsPage::SLUG,
+            [ '\\Pay4AllForMypos\\Backend\\AddOnsPage', 'render' ]
         );
     }
 
