@@ -66,6 +66,8 @@ final class Pay4AllForm
         add_filter( 'p4all_available_payment_methods', [ self::class, 'register_method' ], 20, 2 );
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- third-party Pay4All Shop hook name, verbatim.
         add_filter( 'p4all_process_payment',           [ self::class, 'handle_payment' ],  20, 3 );
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- third-party Pay4All Shop hook name, verbatim.
+        add_filter( 'p4all_free_order_paid_status',    [ self::class, 'filter_free_paid_status' ], 20, 3 );
 
         // Intermediate redirect page (front-end + logged-out visitors).
         add_action( 'admin_post_'        . self::REDIRECT_ACTION, [ self::class, 'handle_redirect' ] );
@@ -630,6 +632,19 @@ final class Pay4AllForm
      * routing p4all_form=1 flagged notifies is resolved. Currently only
      * called from FormOrderRefund on manual reconcile.
      */
+    /**
+     * Hook for Pay4All Shop's `p4all_free_order_paid_status` filter :
+     * returns the merchant's own paid-status config when the shopper
+     * actually picked myPOS. Otherwise passes the default through so
+     * a non-gateway pick (Retrait / Virement / …) keeps its natural
+     * target status.
+     */
+    public static function filter_free_paid_status( $default, $order_id, $payment_method )
+    {
+        if ( $payment_method !== self::METHOD_KEY ) { return $default; }
+        return ConfigPage::paid_status_for_p4all_form_order( (int) $order_id );
+    }
+
     public static function mark_paid( int $order_id, string $trnref, string $note_prefix ) : void
     {
         if ( $trnref !== '' ) {

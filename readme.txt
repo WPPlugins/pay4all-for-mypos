@@ -1,10 +1,10 @@
-=== Pay4All for myPOS ===
+=== Pay4All for myPOS - For WooCommerce & Pay4All Shop ===
 Contributors: pay4all
 Tags: mypos, payment, woocommerce, gateway, checkout
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ The plugin makes no other network calls (no analytics, no license server, no thi
 5. Help page - step-by-step guide plus links to the myPOS documentation.
 
 == Changelog ==
+
+= 1.1.1 =
+* Pay4All Shop: free-total orders (0.-) now land on the merchant's configured "paid" status instead of triggering an empty myPOS session.
 
 = 1.1.0 =
 * Fixed Terms of service and Privacy policy URLs to point at their direct (non-redirecting) location on mypos.com.
