@@ -417,7 +417,11 @@ final class ConfigPage
             $pid = (int) ( $item['product_id'] ?? 0 );
             if ( $pid <= 0 ) { return false; }
             $type = \Pay4All\Form\Domain\Product::type( $pid );
-            if ( ! in_array( $type, [ 'virtual', 'ticket' ], true ) ) {
+            // Trainings behave like virtual / ticket products for post-
+            // payment routing : a booked session needs no shipping or
+            // preparation queue, so the order jumps to the merchant's
+            // « virtual » status (typically Completed).
+            if ( ! in_array( $type, [ 'virtual', 'ticket', 'training' ], true ) ) {
                 return false;
             }
         }

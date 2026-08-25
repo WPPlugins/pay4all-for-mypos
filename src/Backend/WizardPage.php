@@ -382,13 +382,13 @@ final class WizardPage {
                 </div>
 
                 <div class="pay4all-for-mypos-field-row">
-                    <label for="pay4all-for-mypos-p4form-status-virtual"><?php esc_html_e( 'Order containing only virtual products or tickets', 'pay4all-for-mypos' ); ?></label>
+                    <label for="pay4all-for-mypos-p4form-status-virtual"><?php esc_html_e( 'Order containing only virtual products, tickets or trainings', 'pay4all-for-mypos' ); ?></label>
                     <select id="pay4all-for-mypos-p4form-status-virtual" name="pay4all_for_mypos_p4form_status_virtual">
                         <?php foreach ( $p4form_choices as $val => $lbl ) : ?>
                             <option value="<?php echo esc_attr( $val ); ?>" <?php selected( $p4form_virtual, $val ); ?>><?php echo esc_html( $lbl ); ?></option>
                         <?php endforeach; ?>
                     </select>
-                    <p class="description"><?php esc_html_e( 'Applied only when every product in the order is virtual or a ticket. No logistical preparation is required, the order can be completed automatically.', 'pay4all-for-mypos' ); ?></p>
+                    <p class="description"><?php esc_html_e( 'Applied only when every product in the order is virtual, a ticket or a training. No logistical preparation is required, the order can be completed automatically.', 'pay4all-for-mypos' ); ?></p>
                 </div>
             </section>
             <?php endif; ?>
