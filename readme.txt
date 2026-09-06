@@ -4,7 +4,7 @@ Tags: mypos, payment, woocommerce, gateway, checkout
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,9 @@ The plugin makes no other network calls (no analytics, no license server, no thi
 5. Help page - step-by-step guide plus links to the myPOS documentation.
 
 == Changelog ==
+
+= 1.1.3 =
+* Prise en charge des cartes cadeau : une commande ne contenant que des cartes cadeau passe automatiquement au statut « virtuel » configuré, comme les billets et les formations.
 
 = 1.1.2 =
 * Prise en charge des produits formation : une commande ne contenant que des formations passe automatiquement au statut « virtuel » configuré, comme les billets et les produits virtuels.

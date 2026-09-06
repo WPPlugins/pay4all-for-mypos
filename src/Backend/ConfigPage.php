@@ -420,8 +420,10 @@ final class ConfigPage
             // Trainings behave like virtual / ticket products for post-
             // payment routing : a booked session needs no shipping or
             // preparation queue, so the order jumps to the merchant's
-            // « virtual » status (typically Completed).
-            if ( ! in_array( $type, [ 'virtual', 'ticket', 'training' ], true ) ) {
+            // « virtual » status (typically Completed). Gift cards ship
+            // by e-mail on payment confirmation ; donations are pure
+            // money transfers - none of them need logistical follow-up.
+            if ( ! in_array( $type, [ 'virtual', 'ticket', 'training', 'giftcard', 'donation' ], true ) ) {
                 return false;
             }
         }

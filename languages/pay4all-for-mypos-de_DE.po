@@ -932,3 +932,22 @@ msgstr "Test"
 
 msgid "visual tutorial"
 msgstr "bebilderte Anleitung"
+
+#: src/Backend/WizardPage.php
+msgid ""
+"Order containing only virtual products, tickets, gift cards, trainings or "
+"donations"
+msgstr ""
+"Bestellung, die nur virtuelle Produkte, Tickets, Gutscheinkarten, Schulungen "
+"oder Spenden enthält"
+
+#: src/Backend/WizardPage.php
+msgid ""
+"Applied only when every product in the order is virtual, a ticket, a gift "
+"card, a training or a donation. No logistical preparation is required, the "
+"order can be completed automatically."
+msgstr ""
+"Wird nur angewendet, wenn jedes Produkt der Bestellung virtuell, ein Ticket, "
+"eine Gutscheinkarte, eine Schulung oder eine Spende ist. Keine logistische "
+"Vorbereitung erforderlich, die Bestellung kann automatisch auf Abgeschlossen "
+"gesetzt werden."
