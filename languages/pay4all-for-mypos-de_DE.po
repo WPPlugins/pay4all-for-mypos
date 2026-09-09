@@ -86,6 +86,12 @@ msgstr "Storniert"
 msgid "Card"
 msgstr "Karte"
 
+msgid "Credit card"
+msgstr "Kreditkarte"
+
+msgid "%s - myPOS"
+msgstr "%s - myPOS"
+
 msgid "Card + iDEAL"
 msgstr "Karte + iDEAL"
 

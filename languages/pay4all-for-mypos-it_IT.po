@@ -85,6 +85,12 @@ msgstr "Annullato"
 msgid "Card"
 msgstr "Carta"
 
+msgid "Credit card"
+msgstr "Carta di credito"
+
+msgid "%s - myPOS"
+msgstr "%s - myPOS"
+
 msgid "Card + iDEAL"
 msgstr "Carta + iDEAL"
 

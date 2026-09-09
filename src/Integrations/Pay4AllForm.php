@@ -114,8 +114,15 @@ final class Pay4AllForm
             $description = __( 'Pay by card, TWINT, iDEAL or Satispay. You will be redirected to a secure page hosted by myPOS.', 'pay4all-for-mypos' );
         }
 
+        $customer_label = self::compose_label();
         $methods[ self::METHOD_KEY ] = [
-            'label'       => self::compose_label(),
+            'label'       => $customer_label,
+            // Merchant-facing label surfaced on the delivery-method admin
+            // (`Modes de paiement acceptés`) where several gateways can share
+            // the same customer label (« Carte de crédit ») — the qualifier
+            // lets the merchant tell them apart at a glance.
+            /* translators: %s = customer-facing label (e.g. « Carte de crédit ») */
+            'admin_label' => sprintf( __( '%s - myPOS', 'pay4all-for-mypos' ), $customer_label ),
             'description' => $description,
             'icon'        => defined( 'PAY4ALL_FOR_MYPOS_PLUGIN_URL' )
                 ? PAY4ALL_FOR_MYPOS_PLUGIN_URL . 'assets/img/mypos-logo.svg'
@@ -136,7 +143,7 @@ final class Pay4AllForm
         if ( empty( $enabled ) ) { return $fallback; }
 
         $labels = [
-            'card'     => __( 'Card', 'pay4all-for-mypos' ),
+            'card'     => __( 'Credit card', 'pay4all-for-mypos' ),
             'ideal'    => 'iDEAL',
             'both'     => __( 'Card + iDEAL', 'pay4all-for-mypos' ),
             'satispay' => 'Satispay',
