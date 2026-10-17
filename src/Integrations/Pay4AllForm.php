@@ -2,8 +2,8 @@
 
 namespace Pay4AllForMypos\Integrations;
 
+use Pay4AllForMypos\Api\IpcClient;
 use Pay4AllForMypos\Backend\ConfigPage;
-use Pay4AllForMypos\Checkout\MyposGateway;
 use Pay4AllForMypos\Checkout\PendingPaymentsManager;
 use Pay4AllForMypos\Support\Countries;
 use Pay4AllForMypos\Support\Journal;
@@ -56,6 +56,18 @@ final class Pay4AllForm
     /** Intermediate admin-post action rendering the auto-submit form. */
     public const REDIRECT_ACTION = 'pay4all_for_mypos_form_redirect';
 
+    /**
+     * Single WP-Cron event scheduled per order when the customer is sent to
+     * myPOS : if no outcome arrived after EXPIRY_SECONDS (customer closed the
+     * myPOS tab), the order is cancelled instead of staying « pending ».
+     */
+    public const EXPIRE_HOOK    = 'pay4all_for_mypos_form_order_expire';
+    private const EXPIRY_SECONDS = DAY_IN_SECONDS;
+
+    /** myPOS OrderIDs of the order's payment attempts : [ [ id, mode, at ], … ] */
+    public const META_ATTEMPTS  = '_pay4all_for_mypos_attempts';
+    private const MAX_ATTEMPTS  = 10;
+
     public static function register() : void
     {
         if ( ! self::is_pay4all_form_active() ) {
@@ -73,9 +85,16 @@ final class Pay4AllForm
         add_action( 'admin_post_'        . self::REDIRECT_ACTION, [ self::class, 'handle_redirect' ] );
         add_action( 'admin_post_nopriv_' . self::REDIRECT_ACTION, [ self::class, 'handle_redirect' ] );
 
+        add_action( self::EXPIRE_HOOK, [ self::class, 'expire_order' ] );
+
         // Admin refund panel on the order detail screen.
         FormOrderRefund::register();
         add_action( 'admin_notices', [ FormOrderRefund::class, 'maybe_print_notice' ] );
+
+        // « Demande de paiement » button + public payment link.
+        FormPaymentRequest::register();
+        // « Vérifier le paiement myPOS » button.
+        FormPaymentCheck::register();
     }
 
     public static function is_pay4all_form_active() : bool
@@ -177,59 +196,18 @@ final class Pay4AllForm
             $result = [ 'success' => true, 'redirect_url' => '' ];
         }
 
-        $order = get_post( (int) $order_id );
-        if ( ! $order || $order->post_type !== \Pay4All\Form\PostTypes::ORDER ) {
+        $payload = self::build_payload( (int) $order_id );
+        if ( ! $payload['ok'] ) {
+            $messages = [
+                'not_found'      => __( 'Pay4All for myPOS: order not found.', 'pay4all-for-mypos' ),
+                'invalid_amount' => __( 'Pay4All for myPOS: total amount is zero or negative.', 'pay4all-for-mypos' ),
+                'missing_pack'   => __( 'Pay4All for myPOS: missing myPOS Configuration Pack.', 'pay4all-for-mypos' ),
+                'sign_failed'    => __( 'Pay4All for myPOS: unable to sign the payment request.', 'pay4all-for-mypos' ),
+            ];
             $result['success'] = false;
-            $result['error']   = __( 'Pay4All for myPOS: order not found.', 'pay4all-for-mypos' );
+            $result['error']   = $messages[ $payload['code'] ] ?? $messages['sign_failed'];
             return $result;
         }
-
-        $totals    = \Pay4All\Form\Domain\Order::totals( (int) $order_id );
-        $customer  = \Pay4All\Form\Domain\Order::customer( (int) $order_id );
-        $order_num = (string) \Pay4All\Form\Domain\Order::number( (int) $order_id );
-
-        $total = (float) ( $totals['total'] ?? 0 );
-        if ( $total <= 0 ) {
-            $result['success'] = false;
-            $result['error']   = __( 'Pay4All for myPOS: total amount is zero or negative.', 'pay4all-for-mypos' );
-            return $result;
-        }
-
-        $currency_raw = $totals['currency'] ?? 'CHF';
-        if ( is_array( $currency_raw ) ) {
-            $currency_raw = (string) ( $currency_raw['code'] ?? 'CHF' );
-        }
-        $currency = strtoupper( (string) $currency_raw );
-
-        $mode = ConfigPage::get_mode();
-        $sid  = ConfigPage::get_pack_field( $mode, 'sid' );
-        $cn   = ConfigPage::get_pack_field( $mode, 'cn' );
-        $idx  = ConfigPage::get_pack_field( $mode, 'idx' );
-        if ( $sid === '' || $cn === '' || $idx === '' ) {
-            $result['success'] = false;
-            $result['error']   = __( 'Pay4All for myPOS: missing myPOS Configuration Pack.', 'pay4all-for-mypos' );
-            return $result;
-        }
-
-        // Build the same signed IPCPurchase payload IpcFormBuilder would
-        // produce for a WC order - but from Pay4All Shop order data. Kept
-        // inline (rather than teaching IpcFormBuilder to accept a p4form
-        // order) so the WC-side stays strictly typed on \WC_Order.
-        $fields = self::build_p4form_purchase_fields(
-            (int) $order_id,
-            $order_num,
-            $total,
-            $currency,
-            $customer,
-            $mode
-        );
-        if ( $fields === [] ) {
-            $result['success'] = false;
-            $result['error']   = __( 'Pay4All for myPOS: unable to sign the payment request.', 'pay4all-for-mypos' );
-            return $result;
-        }
-
-        $endpoint = $mode === 'live' ? PAY4ALL_FOR_MYPOS_IPC_URL_LIVE : PAY4ALL_FOR_MYPOS_IPC_URL_TEST;
 
         // Persist the payload for 30 min under a per-order transient. The
         // intermediate redirect page reads it, renders the auto-submit form
@@ -237,12 +215,11 @@ final class Pay4AllForm
         // the WooCommerce-shaped payload out of the p4form order metadata.
         set_transient(
             self::TRANSIENT_PREFIX . (int) $order_id,
-            [ 'fields' => $fields, 'url' => $endpoint ],
+            [ 'fields' => $payload['fields'], 'url' => $payload['url'] ],
             30 * MINUTE_IN_SECONDS
         );
 
-        \Pay4All\Form\Domain\Order::update_payment_status( (int) $order_id, 'pending' );
-        PendingPaymentsManager::track_pending( (int) $order_id, $mode );
+        self::start_attempt( (int) $order_id, $payload['mode'], (string) ( $payload['fields']['OrderID'] ?? '' ) );
 
         // Capture the page that hosted the form so the return handler can
         // bring the customer back to it after myPOS. Same meta key as the
@@ -271,6 +248,229 @@ final class Pay4AllForm
     }
 
     /**
+     * Builds the signed IPCPurchase payload for the order. Shared by the
+     * checkout (handle_payment) and the payment request link
+     * (FormPaymentRequest) : every call produces a new myPOS OrderID, so a
+     * retry never collides with a previous attempt.
+     *
+     * @return array{ok:bool, code:string, fields:array<string,string>, url:string, mode:string}
+     */
+    public static function build_payload( int $order_id ) : array
+    {
+        $fail = static function ( string $code ) : array {
+            return [ 'ok' => false, 'code' => $code, 'fields' => [], 'url' => '', 'mode' => '' ];
+        };
+
+        $order = get_post( $order_id );
+        if ( ! $order || $order->post_type !== \Pay4All\Form\PostTypes::ORDER ) {
+            return $fail( 'not_found' );
+        }
+
+        $totals    = \Pay4All\Form\Domain\Order::totals( $order_id );
+        $customer  = \Pay4All\Form\Domain\Order::customer( $order_id );
+        $order_num = (string) \Pay4All\Form\Domain\Order::number( $order_id );
+
+        $total = (float) ( $totals['total'] ?? 0 );
+        if ( $total <= 0 ) {
+            return $fail( 'invalid_amount' );
+        }
+
+        $currency_raw = $totals['currency'] ?? 'CHF';
+        if ( is_array( $currency_raw ) ) {
+            $currency_raw = (string) ( $currency_raw['code'] ?? 'CHF' );
+        }
+        $currency = strtoupper( (string) $currency_raw );
+
+        $mode = ConfigPage::get_mode();
+        $sid  = ConfigPage::get_pack_field( $mode, 'sid' );
+        $cn   = ConfigPage::get_pack_field( $mode, 'cn' );
+        $idx  = ConfigPage::get_pack_field( $mode, 'idx' );
+        if ( $sid === '' || $cn === '' || $idx === '' ) {
+            return $fail( 'missing_pack' );
+        }
+
+        // Build the same signed IPCPurchase payload IpcFormBuilder would
+        // produce for a WC order - but from Pay4All Shop order data. Kept
+        // inline (rather than teaching IpcFormBuilder to accept a p4form
+        // order) so the WC-side stays strictly typed on \WC_Order.
+        $fields = self::build_p4form_purchase_fields(
+            $order_id,
+            $order_num,
+            $total,
+            $currency,
+            $customer,
+            $mode
+        );
+        if ( $fields === [] ) {
+            return $fail( 'sign_failed' );
+        }
+
+        return [
+            'ok'     => true,
+            'code'   => '',
+            'fields' => $fields,
+            'url'    => $mode === 'live' ? PAY4ALL_FOR_MYPOS_IPC_URL_LIVE : PAY4ALL_FOR_MYPOS_IPC_URL_TEST,
+            'mode'   => $mode,
+        ];
+    }
+
+    /**
+     * A payment attempt starts (checkout or payment-request link) : payment
+     * status → pending, pending-row tracking, and a fresh 24 h expiry.
+     */
+    public static function start_attempt( int $order_id, string $mode, string $ipc_order_id = '' ) : void
+    {
+        \Pay4All\Form\Domain\Order::update_payment_status( $order_id, 'pending' );
+        PendingPaymentsManager::track_pending( $order_id, $mode );
+        wp_clear_scheduled_hook( self::EXPIRE_HOOK, [ $order_id ] );
+        wp_schedule_single_event( time() + self::EXPIRY_SECONDS, self::EXPIRE_HOOK, [ $order_id ] );
+
+        // Keep the myPOS OrderID of each attempt : it is the only key
+        // IPCGetPaymentStatus accepts to tell whether that attempt was paid.
+        if ( $ipc_order_id !== '' ) {
+            $attempts   = self::get_attempts( $order_id );
+            $attempts[] = [ 'id' => $ipc_order_id, 'mode' => $mode, 'at' => time() ];
+            update_post_meta( $order_id, self::META_ATTEMPTS, array_slice( $attempts, -self::MAX_ATTEMPTS ) );
+        }
+    }
+
+    /**
+     * @return array<int,array{id:string,mode:string,at:int}>
+     */
+    public static function get_attempts( int $order_id ) : array
+    {
+        $raw = get_post_meta( $order_id, self::META_ATTEMPTS, true );
+        return is_array( $raw ) ? array_values( $raw ) : [];
+    }
+
+    /**
+     * Asks myPOS (IPCGetPaymentStatus) whether one of the order's payment
+     * attempts was paid — used before sending a payment request and before
+     * starting a new payment from its link, so a payment whose notification
+     * never reached the site is never charged twice. A paid attempt marks
+     * the order paid.
+     *
+     * @return string 'paid' | 'pending' (attempt started < 1 h ago, still
+     *                running at myPOS) | 'unpaid' | 'unknown' (no attempt
+     *                recorded : order placed before this check existed)
+     *                | 'error' (myPOS could not be asked)
+     */
+    public static function check_remote_payment( int $order_id ) : string
+    {
+        $res = self::query_remote_payment( $order_id );
+        if ( $res['state'] === 'paid' ) {
+            self::mark_paid( $order_id, $res['trnref'], __( 'Payment check', 'pay4all-for-mypos' ) );
+        }
+        return $res['state'];
+    }
+
+    /**
+     * Read-only part of check_remote_payment() : asks myPOS about every
+     * recorded attempt (most recent first) without touching the order.
+     *
+     * An attempt only counts as paid when myPOS answers PaymentStatus 1 FOR
+     * THAT attempt (same OrderID in the answer) AND for this order's amount
+     * (and currency when returned). Anything else is reported in `details`
+     * but never marks the order paid.
+     *
+     * @return array{state:string, trnref:string, ipc_order_id:string,
+     *               details:array<int,array<string,string>>} state as in check_remote_payment()
+     */
+    public static function query_remote_payment( int $order_id ) : array
+    {
+        $attempts = self::get_attempts( $order_id );
+        $result   = [ 'state' => 'unknown', 'trnref' => '', 'ipc_order_id' => '', 'details' => [] ];
+        if ( $attempts === [] ) {
+            return $result;
+        }
+
+        $totals       = \Pay4All\Form\Domain\Order::totals( $order_id );
+        $total_cents  = (int) round( (float) ( $totals['total'] ?? 0 ) * 100 );
+        $currency_raw = $totals['currency'] ?? 'CHF';
+        if ( is_array( $currency_raw ) ) { $currency_raw = (string) ( $currency_raw['code'] ?? 'CHF' ); }
+        $currency     = strtoupper( (string) $currency_raw );
+
+        $pending = false;
+        foreach ( array_reverse( $attempts ) as $attempt ) {
+            $ipc_id = (string) ( $attempt['id'] ?? '' );
+            $client = new IpcClient( (string) ( $attempt['mode'] ?? 'test' ) );
+            $res    = $client->get_payment_status( $ipc_id );
+            if ( ! $res['ok'] ) {
+                $result['state'] = 'error';
+                return $result;
+            }
+
+            $same_order  = $res['order_id'] === '' || $res['order_id'] === $ipc_id;
+            $same_amount = $res['amount'] === '' || (int) round( (float) $res['amount'] * 100 ) === $total_cents;
+            $same_curr   = $res['currency'] === '' || $res['currency'] === $currency;
+            $matches     = $same_order && $same_amount && $same_curr;
+
+            $result['details'][] = [
+                'id'       => $ipc_id,
+                'status'   => (string) $res['payment_status'],
+                'amount'   => trim( $res['amount'] . ' ' . $res['currency'] ),
+                'trnref'   => $res['trnref'],
+                'answered' => $res['order_id'],
+                'matches'  => $matches ? '1' : '0',
+            ];
+
+            if ( $res['payment_status'] === 1 && ! $matches ) {
+                Journal::error( sprintf(
+                    'IPCGetPaymentStatus: paid answer ignored for order #%d (asked %s, got OrderID=%s amount=%s %s, expected %.2f %s)',
+                    $order_id, $ipc_id, $res['order_id'], $res['amount'], $res['currency'], $total_cents / 100, $currency
+                ) );
+                continue;
+            }
+            if ( $res['payment_status'] === 1 && $result['state'] !== 'paid' ) {
+                $result['state']        = 'paid';
+                $result['trnref']       = $res['trnref'];
+                $result['ipc_order_id'] = $ipc_id;
+                continue;
+            }
+            // An old « pending » attempt is an abandoned payment page : it
+            // must not block a new request forever.
+            if ( $res['payment_status'] === 2 && time() - (int) ( $attempt['at'] ?? 0 ) < HOUR_IN_SECONDS ) {
+                $pending = true;
+            }
+        }
+        if ( $result['state'] !== 'paid' ) {
+            $result['state'] = $pending ? 'pending' : 'unpaid';
+        }
+        return $result;
+    }
+
+    /**
+     * One-line summary of query_remote_payment() details for an order note,
+     * e.g. « 65f1c2a9b3e4d_1682 → 3 (8.00 CHF) ; 65f1c1…_1682 → 1 (8.00 CHF, réf. 179…) ».
+     *
+     * @param array<int,array<string,string>> $details
+     */
+    public static function format_check_details( array $details ) : string
+    {
+        $labels = [
+            '0' => __( 'not found', 'pay4all-for-mypos' ),
+            '1' => __( 'paid', 'pay4all-for-mypos' ),
+            '2' => __( 'pending', 'pay4all-for-mypos' ),
+            '3' => __( 'unsuccessful', 'pay4all-for-mypos' ),
+            '4' => __( 'reversed', 'pay4all-for-mypos' ),
+        ];
+        $parts = [];
+        foreach ( $details as $d ) {
+            $line = $d['id'] . ' → ' . ( $labels[ $d['status'] ] ?? $d['status'] );
+            $extra = array_filter( [
+                $d['amount'],
+                $d['trnref'] !== '' ? 'IPC_Trnref ' . $d['trnref'] : '',
+                $d['matches'] === '1' ? '' : __( 'answer for another order or amount - ignored', 'pay4all-for-mypos' ),
+            ] );
+            if ( $extra !== [] ) {
+                $line .= ' (' . implode( ', ', $extra ) . ')';
+            }
+            $parts[] = $line;
+        }
+        return implode( ' ; ', $parts );
+    }
+
+    /**
      * Renders the intermediate auto-submit HTML form that redirects the
      * customer to the myPOS checkout. Reads the payload from the transient
      * written by `handle_payment()` and deletes it after emitting the page.
@@ -292,9 +492,17 @@ final class Pay4AllForm
         }
         delete_transient( self::TRANSIENT_PREFIX . $order_id );
 
-        $url    = (string) $payload['url'];
-        $fields = (array) $payload['fields'];
+        self::render_autosubmit_page( (string) $payload['url'], (array) $payload['fields'] );
+    }
 
+    /**
+     * Emits the « Redirecting to myPOS... » page whose form auto-posts the
+     * signed payload to myPOS (myPOS needs a browser POST). Never returns.
+     *
+     * @param array<string,string> $fields
+     */
+    public static function render_autosubmit_page( string $url, array $fields ) : void
+    {
         // Standalone HTTP response (no wp_head/footer). We still route CSS
         // + JS through wp_enqueue_* + wp_print_styles / wp_print_footer_scripts
         // so Plugin Check accepts them ; bare <link>/<script src> tags
@@ -677,7 +885,87 @@ final class Pay4AllForm
             'comment_approved' => 1,
         ] );
 
-        MyposGateway::SLUG; // keep the use-statement referenced for phpstan
+        PendingPaymentsManager::remove_pending( $order_id );
+        wp_clear_scheduled_hook( self::EXPIRE_HOOK, [ $order_id ] );
+    }
+
+    /**
+     * The payment ended without money : customer pressed « Cancel » on the
+     * myPOS page, the session expired, or myPOS rolled the charge back.
+     * Payment status → cancelled (or failed), order status → Pay4All Form
+     * « Annulée », an order note, and the « Commande annulée » e-mails to
+     * the customer and the merchant — same behaviour as Pay4All for Stripe
+     * and Pay4All for TWINT.
+     *
+     * No-op once the order is cancelled, or paid / refunded unless $force
+     * (myPOS rollback : the charge was reversed after the notify).
+     */
+    public static function mark_cancelled( int $order_id, string $reason, string $payment_status = 'cancelled', bool $force = false ) : void
+    {
+        if ( ! self::is_pay4all_form_active() ) {
+            return;
+        }
+        $payment = \Pay4All\Form\Domain\Order::payment( $order_id );
+        $current = (string) ( $payment['status'] ?? '' );
+        if ( $current === 'cancelled' ) {
+            return;
+        }
+        if ( ! $force && in_array( $current, [ 'paid', 'partially_refunded', 'refunded' ], true ) ) {
+            return;
+        }
+
+        \Pay4All\Form\Domain\Order::update_payment_status( $order_id, $payment_status );
+        $cancelled_status = class_exists( '\\Pay4All\\Form\\Admin\\Orders\\Statuses' )
+            ? \Pay4All\Form\Admin\Orders\Statuses::CANCELLED
+            : 'p4all_cancelled';
+        \Pay4All\Form\Domain\Order::update_status( $order_id, $cancelled_status );
+
+        wp_insert_comment( [
+            'comment_post_ID'  => $order_id,
+            'comment_author'   => 'Pay4All for myPOS',
+            'comment_content'  => sprintf(
+                /* translators: %s = cancellation reason */
+                __( 'myPOS payment cancelled - %s.', 'pay4all-for-mypos' ),
+                $reason
+            ),
+            'comment_type'     => 'pay4all_for_mypos_note',
+            'comment_approved' => 1,
+        ] );
+
+        PendingPaymentsManager::remove_pending( $order_id );
+        wp_clear_scheduled_hook( self::EXPIRE_HOOK, [ $order_id ] );
+
+        // « Commande annulée » e-mails shipped by Pay4All Form 3.2.8+.
+        // Older Pay4All Form versions don't have them : skipped silently.
+        if ( method_exists( '\\Pay4All\\Form\\Services\\Mailer', 'send_customer_order_cancelled' ) ) {
+            \Pay4All\Form\Services\Mailer::send_customer_order_cancelled( $order_id );
+        }
+        if ( method_exists( '\\Pay4All\\Form\\Services\\Mailer', 'send_admin_order_cancelled' ) ) {
+            \Pay4All\Form\Services\Mailer::send_admin_order_cancelled( $order_id );
+        }
+    }
+
+    /**
+     * EXPIRE_HOOK callback : no myPOS outcome 24 h after the customer was
+     * sent to myPOS (tab closed, no notify) → cancel the still-unpaid order.
+     *
+     * @param int $order_id
+     */
+    public static function expire_order( $order_id ) : void
+    {
+        $order_id = (int) $order_id;
+        if ( $order_id <= 0 || ! self::is_pay4all_form_active() ) {
+            return;
+        }
+        $post = get_post( $order_id );
+        if ( ! $post || $post->post_type !== \Pay4All\Form\PostTypes::ORDER ) {
+            return;
+        }
+        $payment = \Pay4All\Form\Domain\Order::payment( $order_id );
+        if ( ( $payment['method'] ?? '' ) !== self::METHOD_KEY || ( $payment['status'] ?? '' ) !== 'pending' ) {
+            return;
+        }
+        self::mark_cancelled( $order_id, __( 'no myPOS notification received within 24 hours', 'pay4all-for-mypos' ) );
     }
 
     public static function mark_failed( int $order_id, string $reason ) : void

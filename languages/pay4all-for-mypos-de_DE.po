@@ -957,3 +957,141 @@ msgstr ""
 "eine Gutscheinkarte, eine Schulung oder eine Spende ist. Keine logistische "
 "Vorbereitung erforderlich, die Bestellung kann automatisch auf Abgeschlossen "
 "gesetzt werden."
+
+msgid "myPOS payment cancelled - %s."
+msgstr "myPOS-Zahlung storniert - %s."
+
+msgid "cancelled by the customer on the myPOS page"
+msgstr "vom Kunden auf der myPOS-Seite abgebrochen"
+
+msgid "payment reversed by myPOS"
+msgstr "Zahlung von myPOS rückgängig gemacht"
+
+msgid "no myPOS notification received within 24 hours"
+msgstr "keine myPOS-Benachrichtigung innerhalb von 24 Stunden erhalten"
+
+msgid "myPOS payment"
+msgstr "myPOS-Zahlung"
+
+msgid "Payment request"
+msgstr "Zahlungsaufforderung"
+
+msgid "Sends the customer an e-mail with a secure myPOS payment link. The link stays valid until the order is paid."
+msgstr "Sendet dem Kunden eine E-Mail mit einem sicheren myPOS-Zahlungslink. Der Link bleibt gültig, bis die Bestellung bezahlt ist."
+
+msgid "Last request sent on %1$s to %2$s (%3$d in total)."
+msgstr "Letzte Aufforderung am %1$s an %2$s gesendet (insgesamt %3$d)."
+
+msgid "Update Pay4All Form (3.2.8 or later) to send payment requests."
+msgstr "Aktualisieren Sie Pay4All Form (3.2.8 oder neuer), um Zahlungsaufforderungen zu senden."
+
+msgid "No valid e-mail address on this order."
+msgstr "Keine gültige E-Mail-Adresse in dieser Bestellung."
+
+msgid "Send a payment request to %s?"
+msgstr "Zahlungsaufforderung an %s senden?"
+
+msgid "Send a payment request"
+msgstr "Zahlungsaufforderung senden"
+
+msgid "This order cannot receive a payment request (already paid, refunded or not a myPOS order)."
+msgstr "Für diese Bestellung kann keine Zahlungsaufforderung gesendet werden (bereits bezahlt, erstattet oder keine myPOS-Bestellung)."
+
+msgid "The payment request could not be sent - check the e-mail (SMTP) configuration."
+msgstr "Die Zahlungsaufforderung konnte nicht gesendet werden - prüfen Sie die E-Mail-Konfiguration (SMTP)."
+
+msgid "myPOS payment request sent to %s."
+msgstr "myPOS-Zahlungsaufforderung an %s gesendet."
+
+msgid "Payment request sent to %s."
+msgstr "Zahlungsaufforderung an %s gesendet."
+
+msgid "The payment cannot be started at the moment. Please try again later or contact us."
+msgstr "Die Zahlung kann derzeit nicht gestartet werden. Bitte versuchen Sie es später erneut oder kontaktieren Sie uns."
+
+msgid "Payment unavailable"
+msgstr "Zahlung nicht verfügbar"
+
+msgid "Payment request: unable to prepare the myPOS payment (%s)."
+msgstr "Zahlungsaufforderung: myPOS-Zahlung konnte nicht vorbereitet werden (%s)."
+
+msgid "The payment had already been made: the order is now marked as paid and no request was sent."
+msgstr "Die Zahlung war bereits erfolgt: Die Bestellung ist jetzt als bezahlt markiert, es wurde keine Aufforderung gesendet."
+
+msgid "Unable to check the payment with myPOS. No request was sent, please try again."
+msgstr "Die Zahlung konnte bei myPOS nicht überprüft werden. Es wurde keine Aufforderung gesendet, bitte versuchen Sie es erneut."
+
+msgid "Payment check"
+msgstr "Zahlungsprüfung"
+
+msgid "A myPOS payment is in progress for this order. No request was sent, try again in a few minutes."
+msgstr "Für diese Bestellung läuft eine myPOS-Zahlung. Es wurde keine Aufforderung gesendet, versuchen Sie es in einigen Minuten erneut."
+
+msgid "Payment request sent to %s. Warning: this order predates the automatic payment check, so it could not be checked with myPOS - make sure in the myPOS merchant portal that it was not already paid."
+msgstr "Zahlungsaufforderung an %s gesendet. Achtung: Diese Bestellung ist älter als die automatische Zahlungsprüfung und konnte daher nicht bei myPOS überprüft werden - prüfen Sie im myPOS-Händlerportal, dass sie nicht bereits bezahlt wurde."
+
+msgid "myPOS status not synchronized"
+msgstr "myPOS-Status nicht synchronisiert"
+
+msgid "Click below to query myPOS and update the payment status and transaction reference (required for an automatic refund)."
+msgstr "Klicken Sie unten, um myPOS abzufragen und den Zahlungsstatus sowie die Transaktionsreferenz zu aktualisieren (für eine automatische Rückerstattung erforderlich)."
+
+msgid "Check the myPOS payment"
+msgstr "myPOS-Zahlung prüfen"
+
+msgid "This order cannot be checked (not a myPOS order, or already refunded)."
+msgstr "Diese Bestellung kann nicht geprüft werden (keine myPOS-Bestellung oder bereits erstattet)."
+
+msgid "myPOS confirms the payment. The transaction reference has been saved on the order."
+msgstr "myPOS bestätigt die Zahlung. Die Transaktionsreferenz wurde in der Bestellung gespeichert."
+
+msgid "Manual check"
+msgstr "Manuelle Prüfung"
+
+msgid "myPOS payment confirmed, the order is marked as paid."
+msgstr "myPOS-Zahlung bestätigt, die Bestellung ist als bezahlt markiert."
+
+msgid "A myPOS payment is in progress for this order (not confirmed yet). Check again in a few minutes."
+msgstr "Für diese Bestellung läuft eine myPOS-Zahlung (noch nicht bestätigt). Prüfen Sie in einigen Minuten erneut."
+
+msgid "myPOS reports no completed payment for this order. Nothing to update."
+msgstr "myPOS meldet keine abgeschlossene Zahlung für diese Bestellung. Nichts zu aktualisieren."
+
+msgid "This order predates the automatic payment check and cannot be checked here. Check it in the myPOS merchant portal."
+msgstr "Diese Bestellung ist älter als die automatische Zahlungsprüfung und kann hier nicht geprüft werden. Prüfen Sie sie im myPOS-Händlerportal."
+
+msgid "Unable to check the payment with myPOS. Please try again."
+msgstr "Die Zahlung konnte bei myPOS nicht überprüft werden. Bitte versuchen Sie es erneut."
+
+msgid "not found"
+msgstr "nicht gefunden"
+
+msgid "paid"
+msgstr "bezahlt"
+
+msgid "pending"
+msgstr "ausstehend"
+
+msgid "unsuccessful"
+msgstr "fehlgeschlagen"
+
+msgid "reversed"
+msgstr "storniert"
+
+msgid "answer for another order or amount - ignored"
+msgstr "Antwort für eine andere Bestellung oder einen anderen Betrag - ignoriert"
+
+msgid "myPOS payment check: %s"
+msgstr "myPOS-Zahlungsprüfung: %s"
+
+msgid "myPOS OrderID %1$s, IPC_Trnref %2$s"
+msgstr "myPOS-OrderID %1$s, IPC_Trnref %2$s"
+
+msgid "myPOS confirms the payment (%s). The transaction reference has been saved on the order."
+msgstr "myPOS bestätigt die Zahlung (%s). Die Transaktionsreferenz wurde in der Bestellung gespeichert."
+
+msgid "myPOS payment confirmed (%s), the order is marked as paid."
+msgstr "myPOS-Zahlung bestätigt (%s), die Bestellung ist als bezahlt markiert."
+
+msgid "myPOS payment request sent to %s from the ticket scan page."
+msgstr "myPOS-Zahlungsaufforderung von der Ticket-Scan-Seite an %s gesendet."

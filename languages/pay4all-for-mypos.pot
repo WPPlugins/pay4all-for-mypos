@@ -961,3 +961,141 @@ msgstr ""
 #: src/Support/WpBridge.php:26
 msgid "Upload"
 msgstr ""
+
+msgid "myPOS payment cancelled - %s."
+msgstr ""
+
+msgid "cancelled by the customer on the myPOS page"
+msgstr ""
+
+msgid "payment reversed by myPOS"
+msgstr ""
+
+msgid "no myPOS notification received within 24 hours"
+msgstr ""
+
+msgid "myPOS payment"
+msgstr ""
+
+msgid "Payment request"
+msgstr ""
+
+msgid "Sends the customer an e-mail with a secure myPOS payment link. The link stays valid until the order is paid."
+msgstr ""
+
+msgid "Last request sent on %1$s to %2$s (%3$d in total)."
+msgstr ""
+
+msgid "Update Pay4All Form (3.2.8 or later) to send payment requests."
+msgstr ""
+
+msgid "No valid e-mail address on this order."
+msgstr ""
+
+msgid "Send a payment request to %s?"
+msgstr ""
+
+msgid "Send a payment request"
+msgstr ""
+
+msgid "This order cannot receive a payment request (already paid, refunded or not a myPOS order)."
+msgstr ""
+
+msgid "The payment request could not be sent - check the e-mail (SMTP) configuration."
+msgstr ""
+
+msgid "myPOS payment request sent to %s."
+msgstr ""
+
+msgid "Payment request sent to %s."
+msgstr ""
+
+msgid "The payment cannot be started at the moment. Please try again later or contact us."
+msgstr ""
+
+msgid "Payment unavailable"
+msgstr ""
+
+msgid "Payment request: unable to prepare the myPOS payment (%s)."
+msgstr ""
+
+msgid "The payment had already been made: the order is now marked as paid and no request was sent."
+msgstr ""
+
+msgid "Unable to check the payment with myPOS. No request was sent, please try again."
+msgstr ""
+
+msgid "Payment check"
+msgstr ""
+
+msgid "A myPOS payment is in progress for this order. No request was sent, try again in a few minutes."
+msgstr ""
+
+msgid "Payment request sent to %s. Warning: this order predates the automatic payment check, so it could not be checked with myPOS - make sure in the myPOS merchant portal that it was not already paid."
+msgstr ""
+
+msgid "myPOS status not synchronized"
+msgstr ""
+
+msgid "Click below to query myPOS and update the payment status and transaction reference (required for an automatic refund)."
+msgstr ""
+
+msgid "Check the myPOS payment"
+msgstr ""
+
+msgid "This order cannot be checked (not a myPOS order, or already refunded)."
+msgstr ""
+
+msgid "myPOS confirms the payment. The transaction reference has been saved on the order."
+msgstr ""
+
+msgid "Manual check"
+msgstr ""
+
+msgid "myPOS payment confirmed, the order is marked as paid."
+msgstr ""
+
+msgid "A myPOS payment is in progress for this order (not confirmed yet). Check again in a few minutes."
+msgstr ""
+
+msgid "myPOS reports no completed payment for this order. Nothing to update."
+msgstr ""
+
+msgid "This order predates the automatic payment check and cannot be checked here. Check it in the myPOS merchant portal."
+msgstr ""
+
+msgid "Unable to check the payment with myPOS. Please try again."
+msgstr ""
+
+msgid "not found"
+msgstr ""
+
+msgid "paid"
+msgstr ""
+
+msgid "pending"
+msgstr ""
+
+msgid "unsuccessful"
+msgstr ""
+
+msgid "reversed"
+msgstr ""
+
+msgid "answer for another order or amount - ignored"
+msgstr ""
+
+msgid "myPOS payment check: %s"
+msgstr ""
+
+msgid "myPOS OrderID %1$s, IPC_Trnref %2$s"
+msgstr ""
+
+msgid "myPOS confirms the payment (%s). The transaction reference has been saved on the order."
+msgstr ""
+
+msgid "myPOS payment confirmed (%s), the order is marked as paid."
+msgstr ""
+
+msgid "myPOS payment request sent to %s from the ticket scan page."
+msgstr ""

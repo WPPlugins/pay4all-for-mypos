@@ -54,10 +54,12 @@ final class ReturnHandler
             exit;
         }
 
-        $order = $order_id > 0 ? wc_get_order( $order_id ) : null;
+        // Pay4All Form-only sites have no WooCommerce : no WC order to look up.
+        $order = ( $order_id > 0 && function_exists( 'wc_get_order' ) ) ? wc_get_order( $order_id ) : null;
         if ( ! $order instanceof \WC_Order ) {
             Journal::error( sprintf( 'Return: order #%d not found (ipc=%s)', $order_id, $ipc ) );
-            wp_safe_redirect( wc_get_page_permalink( 'shop' ) ?: home_url( '/' ) );
+            $shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : '';
+            wp_safe_redirect( $shop ?: home_url( '/' ) );
             exit;
         }
 

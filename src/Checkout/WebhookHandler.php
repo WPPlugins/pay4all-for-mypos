@@ -34,6 +34,26 @@ final class WebhookHandler
     public static function register() : void
     {
         add_action( self::WC_API_ACTION, [ self::class, 'dispatch' ] );
+
+        // `?wc-api=…` is routed by WooCommerce only. On a Pay4All Form-only
+        // site nobody fires WC_API_ACTION : myPOS' OK / Cancel / Notify
+        // callbacks were silently ignored (orders stuck « pending »).
+        // Route the same URL ourselves when WooCommerce is absent.
+        add_action( 'init', [ self::class, 'maybe_dispatch_without_wc' ], 20 );
+    }
+
+    public static function maybe_dispatch_without_wc() : void
+    {
+        if ( class_exists( 'WooCommerce' ) ) {
+            return;
+        }
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- routing only ; myPOS callbacks are signature-verified in handle().
+        $api = isset( $_GET['wc-api'] ) ? sanitize_key( wp_unslash( (string) $_GET['wc-api'] ) ) : '';
+        if ( $api !== 'wc_gateway_pay4all_for_mypos' ) {
+            return;
+        }
+        self::dispatch();
+        exit;
     }
 
     /**
@@ -291,9 +311,21 @@ final class WebhookHandler
                 Journal::error( 'mark_failed (WC) error: ' . $e->getMessage() );
             }
         }
-        // p4form rollback : nothing to do yet - Pay4AllForm doesn't expose a
-        // "mark failed" helper and Pay4All Shop doesn't have a "failed"
-        // status distinct from "cancelled". Left as a TODO.
+        // p4form rollback : the charge was reversed, so the order is
+        // cancelled even if the notify already marked it paid ($force).
+        if ( $located['type'] === 'p4form' && ! empty( $located['p4form_id'] ) ) {
+            try {
+                \Pay4AllForMypos\Integrations\Pay4AllForm::mark_cancelled(
+                    (int) $located['p4form_id'],
+                    __( 'payment reversed by myPOS', 'pay4all-for-mypos' ),
+                    'failed',
+                    true
+                );
+                Journal::event( sprintf( 'Rollback p4form order #%d', (int) $located['p4form_id'] ) );
+            } catch ( \Throwable $e ) {
+                Journal::error( 'mark_failed (p4form) error: ' . $e->getMessage() );
+            }
+        }
     }
 
     /**
@@ -318,8 +350,19 @@ final class WebhookHandler
                 Journal::error( 'mark_cancelled (WC) error: ' . $e->getMessage() );
             }
         }
-        // p4form cancel is a no-op for now (no dedicated helper on
-        // Pay4AllForm and the order simply remains "pending payment").
+        // p4form : customer pressed « Cancel » on the myPOS page (signed
+        // IPCPurchaseCancel) → order cancelled + « Commande annulée » e-mails.
+        if ( $located['type'] === 'p4form' && ! empty( $located['p4form_id'] ) ) {
+            try {
+                \Pay4AllForMypos\Integrations\Pay4AllForm::mark_cancelled(
+                    (int) $located['p4form_id'],
+                    __( 'cancelled by the customer on the myPOS page', 'pay4all-for-mypos' )
+                );
+                Journal::event( sprintf( 'Cancelled p4form order #%d', (int) $located['p4form_id'] ) );
+            } catch ( \Throwable $e ) {
+                Journal::error( 'mark_cancelled (p4form) error: ' . $e->getMessage() );
+            }
+        }
     }
 
     /**
@@ -370,8 +413,8 @@ final class WebhookHandler
             return null;
         }
 
-        // 3) WC by numeric OrderID
-        $wc = wc_get_order( $order_id );
+        // 3) WC by numeric OrderID (Pay4All Form-only sites have no WC)
+        $wc = function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null;
         if ( $wc instanceof \WC_Order ) {
             return [ 'type' => 'wc', 'wc_order' => $wc ];
         }

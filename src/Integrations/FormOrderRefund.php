@@ -61,8 +61,17 @@ final class FormOrderRefund
         $trnref        = (string) get_post_meta( $order_id, Pay4AllForm::META_TRNREF, true );
         $total         = (float) ( $totals['total'] ?? 0 );
 
+        // Unpaid orders get the payment-request tool here, so the card is
+        // titled « Paiement myPOS » until the order is paid.
+        $heading = in_array( $payment_state, [ 'paid', 'partially_refunded', 'refunded' ], true )
+            ? __( 'myPOS refund', 'pay4all-for-mypos' )
+            : __( 'myPOS payment', 'pay4all-for-mypos' );
         echo '<div class="p4all-card" style="margin-top:16px;">';
-        echo '<h3>' . esc_html__( 'myPOS refund', 'pay4all-for-mypos' ) . '</h3>';
+        echo '<h3>' . esc_html( $heading ) . '</h3>';
+        // « Vérifier le paiement myPOS », then « Demande de paiement » right
+        // under it (same layout as the Stripe card).
+        FormPaymentCheck::render_box( $order_id, $payment_state );
+        FormPaymentRequest::render_box( $order_id, $payment_state );
         self::render_panel_body( $order_id, $totals, $payment_state, $trnref, $total );
         echo '</div>';
     }
@@ -349,7 +358,7 @@ final class FormOrderRefund
         self::redirect_back( $order_id );
     }
 
-    private static function add_admin_note( int $order_id, string $content ) : void
+    public static function add_admin_note( int $order_id, string $content ) : void
     {
         wp_insert_comment( [
             'comment_post_ID'  => $order_id,
@@ -360,7 +369,7 @@ final class FormOrderRefund
         ] );
     }
 
-    private static function flash_notice( string $type, string $message ) : void
+    public static function flash_notice( string $type, string $message ) : void
     {
         set_transient( 'pay4all_for_mypos_form_refund_notice_' . get_current_user_id(), [
             'type'    => $type,
@@ -368,7 +377,7 @@ final class FormOrderRefund
         ], 30 );
     }
 
-    private static function redirect_back( int $order_id ) : void
+    public static function redirect_back( int $order_id ) : void
     {
         wp_safe_redirect( admin_url( 'post.php?post=' . $order_id . '&action=edit' ) );
         exit;
@@ -390,7 +399,8 @@ final class FormOrderRefund
             return;
         }
         delete_transient( $key );
-        $class = ( $notice['type'] ?? 'success' ) === 'error' ? 'notice-error' : 'notice-success';
+        $type  = (string) ( $notice['type'] ?? 'success' );
+        $class = $type === 'error' ? 'notice-error' : ( $type === 'warning' ? 'notice-warning' : 'notice-success' );
         ?>
         <div class="notice <?php echo esc_attr( $class ); ?> is-dismissible">
             <p><?php echo esc_html( (string) $notice['message'] ); ?></p>

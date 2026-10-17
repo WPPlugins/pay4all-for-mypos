@@ -4,7 +4,7 @@ Tags: mypos, payment, woocommerce, gateway, checkout
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.4
+Stable tag: 1.1.5
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,12 @@ The plugin makes no other network calls (no analytics, no license server, no thi
 5. Help page - step-by-step guide plus links to the myPOS documentation.
 
 == Changelog ==
+
+= 1.1.5 =
+* Annulation, rollback ou absence de réponse en 24 h : commande « Annulée » et e-mails au client et à l'admin.
+* Nouveaux boutons « Vérifier le paiement myPOS » et « Envoyer une demande de paiement », avec vérification auprès de myPOS (pas de double paiement).
+* Corrections : retours myPOS non traités et erreur fatale sur les sites sans WooCommerce.
+* Nécessite Pay4All Form 3.2.8.
 
 = 1.1.4 =
 * Libellé « Carte de crédit » côté checkout (au lieu de « Carte »).
