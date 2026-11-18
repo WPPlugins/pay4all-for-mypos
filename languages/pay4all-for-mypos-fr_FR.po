@@ -1093,3 +1093,6 @@ msgstr "Paiement myPOS confirmé (%s), la commande est marquée comme payée."
 
 msgid "myPOS payment request sent to %s from the ticket scan page."
 msgstr "Demande de paiement myPOS envoyée à %s depuis la page de scan du billet."
+
+msgid "Last request: %s"
+msgstr "Dernière demande : %s"

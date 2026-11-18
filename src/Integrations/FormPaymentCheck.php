@@ -51,16 +51,7 @@ final class FormPaymentCheck
         if ( ! self::should_show( $order_id, $payment_state ) ) {
             return;
         }
-        $url = wp_nonce_url(
-            add_query_arg(
-                [
-                    'action'   => self::ACTION,
-                    'order_id' => $order_id,
-                ],
-                admin_url( 'admin-post.php' )
-            ),
-            self::NONCE
-        );
+        $url = self::check_url( $order_id );
         ?>
         <div style="background:#f6f7f7;border:1px solid #dcdcde;padding:10px;margin-bottom:12px;border-radius:4px;">
             <p style="margin-top:0;">
@@ -72,10 +63,38 @@ final class FormPaymentCheck
             <a href="<?php echo esc_url( $url ); ?>"
                class="button button-secondary"
                style="display:block;width:100%;text-align:center;box-sizing:border-box;">
-                🔄 <?php esc_html_e( 'Check the myPOS payment', 'pay4all-for-mypos' ); ?>
+                <?php FormOrderRefund::the_icon( 'refresh', 'spin' ); esc_html_e( 'Check the myPOS payment', 'pay4all-for-mypos' ); ?>
             </a>
         </div>
         <?php
+    }
+
+    /**
+     * Button alone (no box), for the « Livraison & Paiement » card. The
+     * caller checks should_show() first.
+     */
+    public static function render_button( int $order_id ) : void
+    {
+        ?>
+        <a href="<?php echo esc_url( self::check_url( $order_id ) ); ?>" class="button button-secondary">
+            <?php FormOrderRefund::the_icon( 'refresh', 'spin' ); esc_html_e( 'Check the myPOS payment', 'pay4all-for-mypos' ); ?>
+        </a>
+        <?php
+    }
+
+    /** Nonced admin-post link of the « Vérifier le paiement myPOS » button. */
+    private static function check_url( int $order_id ) : string
+    {
+        return wp_nonce_url(
+            add_query_arg(
+                [
+                    'action'   => self::ACTION,
+                    'order_id' => $order_id,
+                ],
+                admin_url( 'admin-post.php' )
+            ),
+            self::NONCE
+        );
     }
 
     /**

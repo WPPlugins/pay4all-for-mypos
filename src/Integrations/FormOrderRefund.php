@@ -29,11 +29,123 @@ final class FormOrderRefund
      */
     public const META_REFUNDS_HISTORY = '_pay4all_for_mypos_refunds';
 
+    /**
+     * Lucide icons (https://lucide.dev, ISC licence) inlined as SVG : no
+     * request leaves the admin, the stroke follows the button colour.
+     */
+    private const ICONS = [
+        'refresh' => '<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+        'mail'    => '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    ];
+
+    private const ICON_KSES = [
+        'svg'  => [
+            'xmlns' => true, 'width' => true, 'height' => true, 'viewbox' => true,
+            'fill' => true, 'stroke' => true, 'stroke-width' => true, 'stroke-linecap' => true,
+            'stroke-linejoin' => true, 'aria-hidden' => true, 'focusable' => true,
+            'class' => true, 'style' => true,
+        ],
+        'path' => [ 'd' => true ],
+        'rect' => [ 'width' => true, 'height' => true, 'x' => true, 'y' => true, 'rx' => true ],
+    ];
+
+    /**
+     * Echoes a Lucide icon for an order-screen button.
+     *
+     * @param string $name refresh | mail
+     * @param string $busy 'spin' : the icon turns while the request runs ;
+     *                     'swap' : replaced by a spinning loader
+     *                     (assets/admin/js/order-actions.js).
+     */
+    public static function the_icon( string $name, string $busy = '' ) : void
+    {
+        $inner = self::ICONS[ $name ] ?? '';
+        if ( $inner === '' ) {
+            return;
+        }
+        // Plugin-specific classes : Stripe, myPOS and TWINT are often active
+        // together, each script must only handle its own buttons.
+        $class = 'pay4all-for-mypos-icon' . ( $busy !== '' ? ' pay4all-for-mypos-icon-' . $busy : '' );
+        echo wp_kses(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"'
+            . ' stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'
+            . ' aria-hidden="true" focusable="false" class="' . esc_attr( $class ) . '"'
+            . ' style="vertical-align:-3px;margin-right:4px;">' . $inner . '</svg>',
+            self::ICON_KSES
+        );
+    }
+
+    /**
+     * Busy-state script of the « Vérifier » / « Demande de paiement »
+     * buttons, on Pay4All Shop order screens only.
+     */
+    public static function print_footer_js() : void
+    {
+        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+        if ( ! $screen instanceof \WP_Screen || $screen->post_type !== \Pay4All\Form\PostTypes::ORDER ) {
+            return;
+        }
+        // Real file (Plugin Check refuses heredoc / nowdoc strings). Version
+        // + file mtime : a JS change shipped without a version bump still
+        // busts the browser cache.
+        $js_file = PAY4ALL_FOR_MYPOS_PLUGIN_PATH . '/assets/admin/js/order-actions.js';
+        $js_ver  = PAY4ALL_FOR_MYPOS_PLUGIN_VERSION . ( is_file( $js_file ) ? '-' . (string) filemtime( $js_file ) : '' );
+        wp_enqueue_script(
+            'pay4all-for-mypos-order-actions',
+            PAY4ALL_FOR_MYPOS_PLUGIN_URL . 'assets/admin/js/order-actions.js',
+            [],
+            $js_ver,
+            true
+        );
+    }
+
     public static function register() : void
     {
+        add_action( 'admin_footer', [ self::class, 'print_footer_js' ] );
         // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- third-party Pay4All Shop hook name, verbatim.
         add_action( 'p4all_order_after_items',       [ self::class, 'render_after_items' ], 10, 3 );
+        // Shortcuts « Vérifier » / « Demande de paiement » inside the
+        // « Livraison & Paiement » card while the payment is pending.
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- third-party Pay4All Shop hook name, verbatim.
+        add_action( 'p4all_order_livraison_paiement_after', [ self::class, 'render_quick_actions' ], 5, 2 );
         add_action( 'admin_post_' . self::ACTION_SLUG, [ self::class, 'handle_refund' ] );
+    }
+
+    /**
+     * Hooked to `p4all_order_livraison_paiement_after` : « Vérifier le
+     * paiement myPOS » and « Envoyer une demande de paiement » buttons
+     * right under the payment status, only while the payment is pending.
+     * Same handlers as the « Paiement myPOS » card below, which keeps
+     * every tool for the other statuses.
+     *
+     * @param array<string,mixed> $payment
+     */
+    public static function render_quick_actions( \WP_Post $post, array $payment = [] ) : void
+    {
+        $order_id = (int) $post->ID;
+        if ( $payment === [] ) {
+            $payment = \Pay4All\Form\Domain\Order::payment( $order_id );
+        }
+        if ( (string) ( $payment['method'] ?? '' ) !== Pay4AllForm::METHOD_KEY ) {
+            return;
+        }
+        $payment_state = (string) ( $payment['status'] ?? '' );
+        if ( $payment_state !== 'pending' ) {
+            return;
+        }
+        $check  = FormPaymentCheck::should_show( $order_id, $payment_state );
+        $payreq = FormPaymentRequest::can_send( $order_id, $payment_state );
+        if ( ! $check && ! $payreq ) {
+            return;
+        }
+        echo '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">';
+        if ( $check ) {
+            FormPaymentCheck::render_button( $order_id );
+        }
+        if ( $payreq ) {
+            FormPaymentRequest::render_button( $order_id );
+        }
+        echo '</div>';
     }
 
     /**

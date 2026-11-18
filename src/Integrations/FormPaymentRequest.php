@@ -44,6 +44,7 @@ final class FormPaymentRequest
         // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- shared Pay4All hook names.
         add_filter( 'p4all_payment_request_available', [ self::class, 'filter_available' ], 10, 2 );
         add_filter( 'p4all_send_payment_request',      [ self::class, 'filter_send' ], 10, 3 );
+        add_filter( 'p4all_payment_request_last_sent', [ self::class, 'filter_last_sent' ], 10, 2 );
         // phpcs:enable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
     }
 
@@ -102,31 +103,108 @@ final class FormPaymentRequest
             <?php else :
                 // Plain nonced link : the order screen sits inside WP's
                 // <form id="post">, so no nested form here.
-                $send_url = wp_nonce_url(
-                    add_query_arg(
-                        [
-                            'action'   => self::ACTION_SEND,
-                            'order_id' => $order_id,
-                        ],
-                        admin_url( 'admin-post.php' )
-                    ),
-                    self::NONCE_SEND
-                );
-                $confirm = sprintf(
-                    /* translators: %s = customer e-mail address */
-                    __( 'Send a payment request to %s?', 'pay4all-for-mypos' ),
-                    $email
-                );
                 ?>
-                <a href="<?php echo esc_url( $send_url ); ?>"
+                <a href="<?php echo esc_url( self::send_url( $order_id ) ); ?>"
                    class="button button-primary"
                    style="display:block;width:100%;text-align:center;box-sizing:border-box;"
-                   onclick="return confirm('<?php echo esc_js( $confirm ); ?>');">
-                    ✉️ <?php esc_html_e( 'Send a payment request', 'pay4all-for-mypos' ); ?>
+                   onclick="return confirm('<?php echo esc_js( self::confirm_message( $email ) ); ?>');">
+                    <?php FormOrderRefund::the_icon( 'mail', 'swap' ); esc_html_e( 'Send a payment request', 'pay4all-for-mypos' ); ?>
                 </a>
             <?php endif; ?>
         </div>
         <?php
+    }
+
+    /**
+     * Whether the request can be sent from the order screen right now
+     * (eligible order, Pay4All Form mailer available, valid e-mail).
+     */
+    public static function can_send( int $order_id, string $payment_state ) : bool
+    {
+        if ( ! self::is_eligible( $order_id, $payment_state ) ) {
+            return false;
+        }
+        if ( ! method_exists( '\\Pay4All\\Form\\Services\\Mailer', 'send_customer_payment_request' ) ) {
+            return false;
+        }
+        $customer = \Pay4All\Form\Domain\Order::customer( $order_id );
+        return (bool) is_email( (string) ( $customer['email'] ?? '' ) );
+    }
+
+    /**
+     * Button alone (no box), for the « Livraison & Paiement » card. The
+     * caller checks can_send() first.
+     */
+    public static function render_button( int $order_id ) : void
+    {
+        $customer = \Pay4All\Form\Domain\Order::customer( $order_id );
+        $email    = (string) ( $customer['email'] ?? '' );
+        $last     = self::last_sent_at( $order_id );
+        ?>
+        <a href="<?php echo esc_url( self::send_url( $order_id ) ); ?>"
+           class="button button-primary"
+           <?php echo $last > 0 ? 'style="line-height:1.4;padding-top:4px;padding-bottom:4px;"' : ''; ?>
+           onclick="return confirm('<?php echo esc_js( self::confirm_message( $email ) ); ?>');">
+            <?php FormOrderRefund::the_icon( 'mail', 'swap' ); esc_html_e( 'Send a payment request', 'pay4all-for-mypos' ); ?>
+            <?php if ( $last > 0 ) : ?>
+                <br><small>
+                    <?php
+                    /* translators: %s = date and time of the last payment request */
+                    printf( esc_html__( 'Last request: %s', 'pay4all-for-mypos' ), esc_html( wp_date( 'd.m.Y H:i', $last ) ) );
+                    ?>
+                </small>
+            <?php endif; ?>
+        </a>
+        <?php
+    }
+
+    /** Timestamp of the last request sent for this order, 0 if none. */
+    public static function last_sent_at( int $order_id ) : int
+    {
+        $sent = self::get_sent( $order_id );
+        $last = $sent !== [] ? $sent[ count( $sent ) - 1 ] : null;
+        return is_array( $last ) ? (int) ( $last['at'] ?? 0 ) : 0;
+    }
+
+    /**
+     * `p4all_payment_request_last_sent` filter : date of the last request
+     * for a myPOS order (Pay4All Pro shows it on its « Demander le
+     * paiement » buttons).
+     *
+     * @param mixed $ts
+     */
+    public static function filter_last_sent( $ts, $order_id ) : int
+    {
+        $ts      = (int) $ts;
+        $payment = \Pay4All\Form\Domain\Order::payment( (int) $order_id );
+        if ( (string) ( $payment['method'] ?? '' ) !== Pay4AllForm::METHOD_KEY ) {
+            return $ts;
+        }
+        return max( $ts, self::last_sent_at( (int) $order_id ) );
+    }
+
+    /** Nonced admin-post link of the « Envoyer une demande de paiement » button. */
+    private static function send_url( int $order_id ) : string
+    {
+        return wp_nonce_url(
+            add_query_arg(
+                [
+                    'action'   => self::ACTION_SEND,
+                    'order_id' => $order_id,
+                ],
+                admin_url( 'admin-post.php' )
+            ),
+            self::NONCE_SEND
+        );
+    }
+
+    private static function confirm_message( string $email ) : string
+    {
+        return sprintf(
+            /* translators: %s = customer e-mail address */
+            __( 'Send a payment request to %s?', 'pay4all-for-mypos' ),
+            $email
+        );
     }
 
     /**
