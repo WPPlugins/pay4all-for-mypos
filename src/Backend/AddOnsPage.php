@@ -100,6 +100,6 @@ final class AddOnsPage {
 
 	public static function current_lang() : string {
 		$lang = strtolower( substr( (string) determine_locale(), 0, 2 ) );
-		return in_array( $lang, [ 'fr', 'de', 'it', 'en' ], true ) ? $lang : 'fr';
+		return in_array( $lang, [ 'fr', 'de', 'it', 'en', 'es' ], true ) ? $lang : 'fr';
 	}
 }

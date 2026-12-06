@@ -1,0 +1,966 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pay4All for myPOS\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: pay4all-for-mypos/tools/build-po-mo.php\n"
+
+msgid "%1$s - myPOS payment confirmed (%2$s)."
+msgstr "%1$s - pago myPOS confirmado (%2$s)."
+
+msgid "%1$s remaining out of %2$s"
+msgstr "Quedan %1$s de %2$s"
+
+msgid "%d payment method selected"
+msgid_plural "%d payment methods selected"
+msgstr[0] "%d método de pago seleccionado"
+msgstr[1] "%d métodos de pago seleccionados"
+
+msgid "%d payment method selected."
+msgid_plural "%d payment methods selected."
+msgstr[0] "%d método de pago seleccionado."
+msgstr[1] "%d métodos de pago seleccionados."
+
+msgid "%s Pack saved."
+msgstr "Pack de %s guardado."
+
+msgid "Active on this site."
+msgstr "Activo en este sitio."
+
+msgid "Add-ons"
+msgstr "Complementos"
+
+msgid ""
+"Age verification via ID document and selfie with a cross-device QR flow."
+msgstr "Verificación de edad mediante documento de identidad y selfie con un flujo QR entre dispositivos."
+
+msgid "All methods (myPOS decides the layout)"
+msgstr "Todos los métodos (myPOS decide el diseño)"
+
+msgid "All methods available at myPOS"
+msgstr "Todos los métodos disponibles en myPOS"
+
+msgid "Amount"
+msgstr "Importe"
+
+msgid "Amount to refund"
+msgstr "Importe a reembolsar"
+
+msgid ""
+"Applied only when every product in the order is virtual or a ticket. No "
+"logistical preparation is required, the order can be completed automatically."
+msgstr "Se aplica solo cuando todos los productos del pedido son virtuales o entradas. No se requiere preparación logística, el pedido puede completarse automáticamente."
+
+msgid ""
+"As soon as a single physical product is present, the order must be prepared "
+"and shipped before being marked as completed."
+msgstr "En cuanto haya un solo producto físico, el pedido debe prepararse y enviarse antes de marcarse como completado."
+
+msgid "Automated TWINT payments on your forms and WooCommerce checkout."
+msgstr "Pagos TWINT automatizados en sus formularios y en el proceso de pago de WooCommerce."
+
+msgid "Awaiting myPOS payment (redirect pending)."
+msgstr "Pendiente del pago myPOS (redirección en curso)."
+
+msgid "Awaiting pickup"
+msgstr "Pendiente de recogida"
+
+msgid "Before you start"
+msgstr "Antes de empezar"
+
+msgid "Cancelled"
+msgstr "Cancelado"
+
+msgid "Card"
+msgstr "Tarjeta"
+
+msgid "Credit card"
+msgstr "Tarjeta de crédito"
+
+msgid "%s - myPOS"
+msgstr "%s - myPOS"
+
+msgid "Card + iDEAL"
+msgstr "Tarjeta + iDEAL"
+
+msgid "Card / TWINT (myPOS)"
+msgstr "Tarjeta / TWINT (myPOS)"
+
+msgid ""
+"Card payment via Stripe Checkout (Visa, Mastercard, Apple Pay, Google Pay, "
+"Link)."
+msgstr "Pago con tarjeta mediante Stripe Checkout (Visa, Mastercard, Apple Pay, Google Pay, Link)."
+
+msgid ""
+"Card, TWINT, iDEAL, Satispay via myPOS Virtual - free, no license, no "
+"subscription."
+msgstr "Tarjeta, TWINT, iDEAL, Satispay mediante myPOS Virtual - gratis, sin licencia, sin suscripción."
+
+msgid "Cards (Visa, Mastercard, Amex...)"
+msgstr "Tarjetas (Visa, Mastercard, Amex...)"
+
+msgid ""
+"Choose the status the Pay4All Shop order should switch to as soon as the "
+"myPOS payment is confirmed."
+msgstr "Elija el estado al que debe pasar el pedido de Pay4All Shop en cuanto se confirme el pago myPOS."
+
+msgid "Choose which methods appear at the myPOS payment page."
+msgstr "Elija qué métodos aparecen en la página de pago de myPOS."
+
+msgid "Complete the installation wizard before switching the operating mode."
+msgstr "Complete el asistente de instalación antes de cambiar el modo de funcionamiento."
+
+msgid "Completed"
+msgstr "Completado"
+
+msgid "Configuration"
+msgstr "Configuración"
+
+msgid "Configuration Pack (base64)"
+msgstr "Pack de configuración (base64)"
+
+msgid "Configuration complete."
+msgstr "Configuración completada."
+
+msgid "Configuration status"
+msgstr "Estado de la configuración"
+
+msgid "Configure myPOS"
+msgstr "Configurar myPOS"
+
+msgid "Configure payment methods"
+msgstr "Configurar métodos de pago"
+
+msgid "Confirm the refund? This action is irreversible on the myPOS side."
+msgstr "¿Confirmar el reembolso? Esta acción es irreversible en myPOS."
+
+msgid "Continue to myPOS"
+msgstr "Continuar a myPOS"
+
+msgid "Database update successful."
+msgstr "Actualización de la base de datos completada."
+
+msgid "Date"
+msgstr "Fecha"
+
+msgid "Deferred payment - awaiting confirmation"
+msgstr "Pago diferido - pendiente de confirmación"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid ""
+"Delete the saved Production Pack? The stored Pack will be removed. The "
+"plugin will fall back to Test mode."
+msgstr "¿Eliminar el Pack de producción guardado? El Pack almacenado se eliminará. El plugin volverá al modo de prueba."
+
+msgid "Description"
+msgstr "Descripción"
+
+msgid "Each add-on is independent: install only the ones you need."
+msgstr "Cada complemento es independiente: instale solo los que necesite."
+
+msgid "Enable / Disable"
+msgstr "Activar / Desactivar"
+
+msgid "Enable Pay4All for myPOS at checkout"
+msgstr "Activar Pay4All for myPOS en el pago"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Finish configuration"
+msgstr "Finalizar configuración"
+
+msgid ""
+"Flip this switch to production to accept real payments. Your Test Pack "
+"remains saved and you can switch back to test mode at any time without re-"
+"pasting it."
+msgstr "Cambie este interruptor a producción para aceptar pagos reales. Su Pack de prueba sigue guardado y puede volver al modo de prueba en cualquier momento sin tener que pegarlo de nuevo."
+
+msgid "Follow the visual steps below, then paste the Pack into %s."
+msgstr "Siga los pasos ilustrados a continuación y, después, pegue el Pack en %s."
+
+msgid "Go to Settings"
+msgstr "Ir a Ajustes"
+
+msgid "Go to step 3 of the wizard"
+msgstr "Ir al paso 3 del asistente"
+
+msgid "Guide"
+msgstr "Guía"
+
+msgid "How to enable payment methods on myPOS"
+msgstr "Cómo activar los métodos de pago en myPOS"
+
+msgid "How to retrieve your Production Pack"
+msgstr "Cómo obtener su Pack de producción"
+
+msgid "How to retrieve your Test Pack"
+msgstr "Cómo obtener su Pack de prueba"
+
+msgid "I have my Pack, go to Settings"
+msgstr "Tengo mi Pack, ir a Ajustes"
+
+msgid "IPC_Trnref:"
+msgstr "IPC_Trnref:"
+
+msgid "IRIS"
+msgstr "IRIS"
+
+msgid "In progress"
+msgstr "En curso"
+
+msgid "Install from WordPress"
+msgstr "Instalar desde WordPress"
+
+msgid "Invalid nonce."
+msgstr "Nonce no válido."
+
+msgid "Invalid or expired payment link."
+msgstr "Enlace de pago no válido o caducado."
+
+msgid "Invalid refund amount."
+msgstr "Importe de reembolso no válido."
+
+msgid "JavaScript is disabled - please click the button below to continue."
+msgstr "JavaScript está desactivado - haga clic en el botón de abajo para continuar."
+
+msgid "JavaScript is disabled. Click the button below to continue to myPOS."
+msgstr "JavaScript está desactivado. Haga clic en el botón de abajo para continuar a myPOS."
+
+msgid "Learn more"
+msgstr "Más información"
+
+msgid ""
+"Log in to %s. Test Packs are issued instantly from the developer portal ; "
+"Production Packs require an approved myPOS merchant account with a verified "
+"IBAN."
+msgstr "Inicie sesión en %s. Los Packs de prueba se emiten al instante desde el portal para desarrolladores; los Packs de producción requieren una cuenta de comerciante myPOS aprobada con un IBAN verificado."
+
+msgid "Multilingual online contests with QR codes and random winner draw."
+msgstr "Concursos en línea multilingües con códigos QR y sorteo aleatorio de ganadores."
+
+msgid "Need help configuring your payment methods on myPOS? Read the %s."
+msgstr "¿Necesita ayuda para configurar sus métodos de pago en myPOS? Consulte la %s."
+
+msgid ""
+"Need help finding your Pack? Check the step-by-step %1$s or open %2$s "
+"directly."
+msgstr "¿Necesita ayuda para encontrar su Pack? Consulte el %1$s paso a paso o abra directamente %2$s."
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "No file %1$s_1.png found in %2$s."
+msgstr "No se ha encontrado ningún archivo %1$s_1.png en %2$s."
+
+msgid "No file pay_1.png found in %s."
+msgstr "No se ha encontrado ningún archivo pay_1.png en %s."
+
+msgid "No myPOS transaction reference found on this order."
+msgstr "No se ha encontrado ninguna referencia de transacción myPOS en este pedido."
+
+msgid ""
+"No myPOS transaction reference on this order. The refund must be issued from "
+"the myPOS dashboard."
+msgstr "No hay ninguna referencia de transacción myPOS en este pedido. El reembolso debe realizarse desde el panel de myPOS."
+
+msgid ""
+"No production Pack is configured - the plugin can only operate in Test mode. "
+"Add your production Pack in the wizard to enable the Production switch."
+msgstr "No hay ningún Pack de producción configurado - el plugin solo puede funcionar en modo de prueba. Añada su Pack de producción en el asistente para activar el interruptor Producción."
+
+msgid "No production Pack provided - continuing in Test-only mode."
+msgstr "No se ha proporcionado ningún Pack de producción - se continúa solo en modo de prueba."
+
+msgid "Note:"
+msgstr "Nota:"
+
+msgid "On hold"
+msgstr "En espera"
+
+msgid ""
+"On the myPOS side, \"All methods\" overrides any individual method selection "
+"- the myPOS payment page will display every method activated on your store, "
+"regardless of the other checkboxes below."
+msgstr "En myPOS, «Todos los métodos» prevalece sobre cualquier selección individual - la página de pago de myPOS mostrará todos los métodos activados en su tienda, independientemente de las demás casillas de abajo."
+
+msgid ""
+"One or more steps are incomplete. Go back through the steps marked X to "
+"complete them."
+msgstr "Uno o varios pasos están incompletos. Vuelva a los pasos marcados con X para completarlos."
+
+msgid "Open %s in a new tab and follow the visual steps below."
+msgstr "Abra %s en una pestaña nueva y siga los pasos ilustrados a continuación."
+
+msgid "Open the wizard"
+msgstr "Abrir el asistente"
+
+msgid "OpenSSL not activated."
+msgstr "OpenSSL no está activado."
+
+msgid "Operating mode"
+msgstr "Modo de funcionamiento"
+
+msgid "Order"
+msgstr "Pedido"
+
+msgid "Order containing at least one physical product"
+msgstr "Pedido con al menos un producto físico"
+
+msgid "Order containing only virtual / downloadable products"
+msgstr "Pedido con solo productos virtuales / descargables"
+
+msgid "Order containing only virtual products or tickets"
+msgstr "Pedido con solo productos virtuales o entradas"
+
+msgid ""
+"Order forms with quantity rules, delivery methods, customer directory and "
+"multilingual invoices."
+msgstr "Formularios de pedido con reglas de cantidad, métodos de envío, directorio de clientes y facturas multilingües."
+
+msgid "Order not found."
+msgstr "Pedido no encontrado."
+
+msgid "Order statuses configured (physical / virtual)"
+msgstr "Estados de pedido configurados (físico / virtual)"
+
+msgid "Order statuses saved."
+msgstr "Estados de pedido guardados."
+
+msgid "Pack saved."
+msgstr "Pack guardado."
+
+msgid ""
+"Paste a new Pack below to replace it, or leave the field empty to keep the "
+"saved Pack."
+msgstr "Pegue un nuevo Pack a continuación para sustituirlo, o deje el campo vacío para conservar el Pack guardado."
+
+msgid "Paste the %s Pack first before testing the connection."
+msgstr "Pegue primero el Pack de %s antes de probar la conexión."
+
+msgid ""
+"Pay by card, TWINT, iDEAL or Satispay. You will be redirected to a secure "
+"page hosted by myPOS."
+msgstr "Pague con tarjeta, TWINT, iDEAL o Satispay. Será redirigido a una página segura alojada por myPOS."
+
+msgid "Pay by myPOS"
+msgstr "Pagar con myPOS"
+
+msgid "Pay securely."
+msgstr "Pague de forma segura."
+
+msgid "Pay4All Age Verification"
+msgstr "Pay4All Age Verification"
+
+msgid "Pay4All Shop"
+msgstr "Pay4All Shop"
+
+msgid "Pay4All Shop order status"
+msgstr "Estado del pedido de Pay4All Shop"
+
+msgid "Pay4All Stripe"
+msgstr "Pay4All Stripe"
+
+msgid "Pay4All WIN"
+msgstr "Pay4All WIN"
+
+msgid "Pay4All add-ons"
+msgstr "Complementos de Pay4All"
+
+msgid "Pay4All for TWINT"
+msgstr "Pay4All for TWINT"
+
+msgid "Pay4All for myPOS"
+msgstr "Pay4All for myPOS"
+
+msgid "Pay4All for myPOS installation wizard"
+msgstr "Asistente de instalación de Pay4All for myPOS"
+
+msgid ""
+"Pay4All for myPOS is back in test mode. No real payments are being collected."
+msgstr "Pay4All for myPOS ha vuelto al modo de prueba. No se están cobrando pagos reales."
+
+msgid "Pay4All for myPOS is now in production. Real payments are active."
+msgstr "Pay4All for myPOS está ahora en producción. Los pagos reales están activos."
+
+msgid "Pay4All for myPOS requires %s or WooCommerce to be installed."
+msgstr "Pay4All for myPOS requiere que %s o WooCommerce esté instalado."
+
+msgid "Pay4All for myPOS: customer cancelled at myPOS (URL_Cancel)."
+msgstr "Pay4All for myPOS: el cliente canceló en myPOS (URL_Cancel)."
+
+msgid "Pay4All for myPOS: customer cancelled the payment."
+msgstr "Pay4All for myPOS: el cliente canceló el pago."
+
+msgid ""
+"Pay4All for myPOS: customer returned from myPOS (URL_OK). Waiting for server "
+"notification."
+msgstr "Pay4All for myPOS: el cliente ha vuelto de myPOS (URL_OK). A la espera de la notificación del servidor."
+
+msgid "Pay4All for myPOS: missing myPOS Configuration Pack."
+msgstr "Pay4All for myPOS: falta el Pack de configuración de myPOS."
+
+msgid ""
+"Pay4All for myPOS: no myPOS notification received within 24 hours - "
+"cancelling."
+msgstr "Pay4All for myPOS: no se ha recibido ninguna notificación de myPOS en 24 horas - cancelando."
+
+msgid "Pay4All for myPOS: order not found."
+msgstr "Pay4All for myPOS: pedido no encontrado."
+
+msgid "Pay4All for myPOS: payment confirmed (%s)."
+msgstr "Pay4All for myPOS: pago confirmado (%s)."
+
+msgid "Pay4All for myPOS: payment declined by gateway."
+msgstr "Pay4All for myPOS: pago rechazado por la pasarela."
+
+msgid "Pay4All for myPOS: refund %1$s %2$s processed (ref %3$s) - reason: %4$s"
+msgstr "Pay4All for myPOS: reembolso de %1$s %2$s procesado (ref. %3$s) - motivo: %4$s"
+
+msgid "Pay4All for myPOS: refund %1$s %2$s processed (ref %3$s)."
+msgstr "Pay4All for myPOS: reembolso de %1$s %2$s procesado (ref. %3$s)."
+
+msgid "Pay4All for myPOS: refund failed (%s)."
+msgstr "Pay4All for myPOS: reembolso fallido (%s)."
+
+msgid "Pay4All for myPOS: total amount is zero or negative."
+msgstr "Pay4All for myPOS: el importe total es cero o negativo."
+
+msgid "Pay4All for myPOS: unable to sign the payment request."
+msgstr "Pay4All for myPOS: no se puede firmar la solicitud de pago."
+
+msgid "Pay4All myPOS"
+msgstr "Pay4All myPOS"
+
+msgid "Pay4All myPOS -> Settings"
+msgstr "Pay4All myPOS -> Ajustes"
+
+msgid "Pay4All myPOS wizard"
+msgstr "Asistente de Pay4All myPOS"
+
+msgid "Payment cancelled"
+msgstr "Pago cancelado"
+
+msgid "Payment cancelled. You can pick another method to complete your order."
+msgstr "Pago cancelado. Puede elegir otro método para completar su pedido."
+
+msgid "Payment failed"
+msgstr "Pago fallido"
+
+msgid "Payment methods"
+msgstr "Métodos de pago"
+
+msgid "Payment methods saved."
+msgstr "Métodos de pago guardados."
+
+msgid "Payment methods to enable at checkout"
+msgstr "Métodos de pago que se activarán en la página de pago"
+
+msgid "Payment session expired. Please restart the order from the checkout."
+msgstr "La sesión de pago ha caducado. Vuelva a iniciar el pedido desde la página de pago."
+
+msgid "Payment simulation - no real amount is charged."
+msgstr "Simulación de pago - no se cobra ningún importe real."
+
+msgid ""
+"Payment via myPOS Checkout (card, iDEAL, TWINT, Satispay depending on your "
+"configuration). The customer is redirected to a secure page hosted by myPOS "
+"and returns to the WooCommerce thank-you page."
+msgstr "Pago mediante myPOS Checkout (tarjeta, iDEAL, TWINT, Satispay según su configuración). El cliente es redirigido a una página segura alojada por myPOS y vuelve a la página de agradecimiento de WooCommerce."
+
+msgid "Pending payment"
+msgstr "Pago pendiente"
+
+msgid ""
+"Pending payments flush endpoint stubbed (will run the DB truncation in Batch "
+"3)."
+msgstr "Endpoint de vaciado de pagos pendientes aún no implementado (ejecutará el vaciado de la BD en el Batch 3)."
+
+msgid "Permission denied."
+msgstr "Permiso denegado."
+
+msgid "Please update the database of the Pay4All for myPOS plugin."
+msgstr "Actualice la base de datos del plugin Pay4All for myPOS."
+
+msgid "Previous step"
+msgstr "Paso anterior"
+
+msgid "Processing"
+msgstr "Procesando"
+
+msgid "Processing / In preparation"
+msgstr "Procesando / En preparación"
+
+msgid "Production"
+msgstr "Producción"
+
+msgid "Production Pack"
+msgstr "Pack de producción"
+
+msgid "Production Pack deleted. The plugin is back in Test mode."
+msgstr "Pack de producción eliminado. El plugin ha vuelto al modo de prueba."
+
+msgid "Production Pack preserved."
+msgstr "Pack de producción conservado."
+
+msgid "Production Pack saved"
+msgstr "Pack de producción guardado"
+
+msgid ""
+"Production Pack skipped. The plugin will operate in Test mode only until you "
+"add it later."
+msgstr "Pack de producción omitido. El plugin funcionará solo en modo de prueba hasta que lo añada más adelante."
+
+msgid "Real cash-in - requires an active myPOS merchant account."
+msgstr "Cobro real - requiere una cuenta de comerciante myPOS activa."
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Reason (optional)"
+msgstr "Motivo (opcional)"
+
+msgid ""
+"Recommended: \"Completed\" (nothing to ship, the customer accesses the "
+"product right away)."
+msgstr "Recomendado: «Completado» (nada que enviar, el cliente accede al producto de inmediato)."
+
+msgid "Recommended: \"In progress\" (the product needs to be shipped)."
+msgstr "Recomendado: «En curso» (el producto debe enviarse)."
+
+msgid "Redirecting to myPOS"
+msgstr "Redirigiendo a myPOS"
+
+msgid "Redirecting to myPOS..."
+msgstr "Redirigiendo a myPOS..."
+
+msgid "Redirecting you to the secure myPOS payment page..."
+msgstr "Redirigiéndole a la página de pago segura de myPOS..."
+
+msgid "Refund history"
+msgstr "Historial de reembolsos"
+
+msgid "Refund processed successfully (%s)."
+msgstr "Reembolso procesado correctamente (%s)."
+
+msgid "Refund processed. The order is now fully refunded."
+msgstr "Reembolso procesado. El pedido está ahora reembolsado en su totalidad."
+
+msgid "Refund via myPOS"
+msgstr "Reembolsar mediante myPOS"
+
+msgid "Refunded total"
+msgstr "Total reembolsado"
+
+msgid "Satispay"
+msgstr "Satispay"
+
+msgid "Save and continue"
+msgstr "Guardar y continuar"
+
+msgid "Screenshots unavailable for your language."
+msgstr "Capturas de pantalla no disponibles para su idioma."
+
+msgid ""
+"Secure payment via myPOS. You will be redirected to complete your order."
+msgstr "Pago seguro mediante myPOS. Será redirigido para completar su pedido."
+
+msgid ""
+"Sets which status the WooCommerce order moves to as soon as the myPOS "
+"payment is confirmed, based on product type and transaction outcome."
+msgstr "Define a qué estado pasa el pedido de WooCommerce en cuanto se confirma el pago myPOS, según el tipo de producto y el resultado de la transacción."
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "Settings saved."
+msgstr "Ajustes guardados."
+
+msgid "Shipped"
+msgstr "Enviado"
+
+msgid "Skip - Test mode only"
+msgstr "Omitir - Solo modo de prueba"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Step %2$d - retrieve the %1$s Pack in the myPOS portal"
+msgstr "Paso %2$d - obtenga el Pack de %1$s en el portal myPOS"
+
+msgid "Step %d"
+msgstr "Paso %d"
+
+msgid "Step %d - enable payment methods on the myPOS portal"
+msgstr "Paso %d - active los métodos de pago en el portal myPOS"
+
+msgid ""
+"Steps summary. Complete the configuration to enable the \"Operating mode\" "
+"switch above."
+msgstr "Resumen de los pasos. Complete la configuración para activar el interruptor «Modo de funcionamiento» de arriba."
+
+msgid "Store ID %1$s / Wallet %2$s / Key index %3$s."
+msgstr "Store ID %1$s / Wallet %2$s / Índice de clave %3$s."
+
+msgid "Switch"
+msgstr "Cambiar"
+
+msgid "TWINT"
+msgstr "TWINT"
+
+msgid "Test"
+msgstr "Prueba"
+
+msgid "Test Pack preserved."
+msgstr "Pack de prueba conservado."
+
+msgid "Test connection endpoint stubbed (will call myPOS IPC in Batch 3)."
+msgstr "Endpoint de prueba de conexión aún no implementado (llamará al IPC de myPOS en el Batch 3)."
+
+msgid "Test mode locked."
+msgstr "Modo de prueba bloqueado."
+
+msgid "Text displayed below the title at checkout."
+msgstr "Texto mostrado debajo del título en la página de pago."
+
+msgid ""
+"The Configuration Pack is invalid. Expected a base64-encoded JSON with sid, "
+"cn, pk, pc and idx."
+msgstr "El Pack de configuración no es válido. Se esperaba un JSON codificado en base64 con sid, cn, pk, pc e idx."
+
+msgid "The Pack could not be saved: %s"
+msgstr "No se ha podido guardar el Pack: %s"
+
+msgid ""
+"The Pay4All for myPOS database update is in progress. The update is complete "
+"when this message disappears."
+msgstr "La actualización de la base de datos de Pay4All for myPOS está en curso. La actualización habrá finalizado cuando desaparezca este mensaje."
+
+msgid ""
+"The Production Pack is used to accept real payments. Available in the myPOS "
+"merchant portal after your account has been approved and your IBAN verified."
+msgstr "El Pack de producción se utiliza para aceptar pagos reales. Disponible en el portal de comerciantes de myPOS una vez aprobada su cuenta y verificado su IBAN."
+
+msgid "The constant LOGGED_IN_KEY is missing."
+msgstr "Falta la constante LOGGED_IN_KEY."
+
+msgid "The constant LOGGED_IN_SALT is missing."
+msgstr "Falta la constante LOGGED_IN_SALT."
+
+msgid "The full amount has already been refunded."
+msgstr "El importe total ya ha sido reembolsado."
+
+msgid ""
+"The full configuration (Pack test, Pack production, payment methods, order "
+"statuses) lives in the %s."
+msgstr "La configuración completa (Pack de prueba, Pack de producción, métodos de pago, estados de pedido) se encuentra en el %s."
+
+msgid "The full order amount has already been refunded."
+msgstr "El importe total del pedido ya ha sido reembolsado."
+
+msgid "The myPOS configuration lives in the %s."
+msgstr "La configuración de myPOS se encuentra en el %s."
+
+msgid ""
+"The production Pack is used to accept real payments. Keep it strictly "
+"confidential - it contains your merchant private key."
+msgstr "El Pack de producción se utiliza para aceptar pagos reales. Manténgalo estrictamente confidencial - contiene su clave privada de comerciante."
+
+msgid "The refund failed: %s"
+msgstr "El reembolso ha fallado: %s"
+
+msgid ""
+"The refund is processed directly by myPOS. Leave the field empty to refund "
+"the remaining balance (%1$s %2$s) or enter a smaller amount."
+msgstr "El reembolso lo procesa directamente myPOS. Deje el campo vacío para reembolsar el saldo restante (%1$s %2$s) o introduzca un importe menor."
+
+msgid ""
+"The test Pack lets you simulate payments without collecting real money. "
+"Ideal for validating your integration end-to-end."
+msgstr "El Pack de prueba le permite simular pagos sin cobrar dinero real. Ideal para validar su integración de principio a fin."
+
+msgid "The title the customer sees at checkout."
+msgstr "El título que ve el cliente en la página de pago."
+
+msgid "This order has been fully refunded."
+msgstr "Este pedido ha sido reembolsado en su totalidad."
+
+msgid ""
+"This tab will appear as soon as a compatible plugin is installed (Pay4All "
+"Shop or WooCommerce)."
+msgstr "Esta pestaña aparecerá en cuanto se instale un plugin compatible (Pay4All Shop o WooCommerce)."
+
+msgid ""
+"Tick the payment methods you want to offer to your customers on the myPOS "
+"payment page."
+msgstr "Marque los métodos de pago que desea ofrecer a sus clientes en la página de pago de myPOS."
+
+msgid ""
+"Tip: pick \"all methods\" if you want myPOS to decide the layout - the "
+"customer sees every method activated on your store."
+msgstr "Consejo: elija «todos los métodos» si desea que myPOS decida el diseño - el cliente verá todos los métodos activados en su tienda."
+
+msgid "Title at checkout"
+msgstr "Título en el pago"
+
+msgid "Toggle production / test"
+msgstr "Alternar producción / prueba"
+
+msgid "Unable to prepare the myPOS payment. Please contact the shop owner."
+msgstr "No se puede preparar el pago myPOS. Póngase en contacto con el propietario de la tienda."
+
+msgid ""
+"Unable to refund: no myPOS transaction reference (IPC_Trnref) is stored on "
+"this order. Issue the refund directly from the myPOS merchant portal."
+msgstr "No se puede reembolsar: no hay ninguna referencia de transacción myPOS (IPC_Trnref) almacenada en este pedido. Realice el reembolso directamente desde el portal de comerciantes de myPOS."
+
+msgid ""
+"Unable to switch to production: paste your production Pack in the wizard "
+"first."
+msgstr "No se puede pasar a producción: pegue primero su Pack de producción en el asistente."
+
+msgid "Unknown credential to delete."
+msgstr "Credencial desconocida para eliminar."
+
+msgid "Unknown error"
+msgstr "Error desconocido"
+
+msgid ""
+"Unlike other processors, myPOS activates payment methods at the store level "
+"(myPOS portal), not from your website. The wizard step 3 only picks which of "
+"the activated methods appear on the checkout page - selecting a method that "
+"is not enabled on the myPOS side will simply hide it."
+msgstr "A diferencia de otros procesadores, myPOS activa los métodos de pago a nivel de tienda (portal myPOS), no desde su sitio web. El paso 3 del asistente solo elige cuáles de los métodos activados aparecen en la página de pago - seleccionar un método que no esté activado en myPOS simplemente lo ocultará."
+
+msgid "Update now"
+msgstr "Actualizar ahora"
+
+msgid "Upload"
+msgstr "Subir"
+
+msgid "Wizard finished - the \"Operating mode\" switch is now active."
+msgstr "Asistente finalizado - el interruptor «Modo de funcionamiento» ya está activo."
+
+msgid "Wizard reset."
+msgstr "Asistente restablecido."
+
+msgid "WooCommerce order status"
+msgstr "Estado del pedido de WooCommerce"
+
+msgid "You can now flip the \"Operating mode\" switch above."
+msgstr "Ahora puede activar el interruptor «Modo de funcionamiento» de arriba."
+
+msgid "You do not have permission."
+msgstr "No tiene permiso."
+
+msgid "Your Production Pack"
+msgstr "Su Pack de producción"
+
+msgid "e.g.: damaged item, customer cancellation..."
+msgstr "p. ej.: artículo dañado, cancelación del cliente..."
+
+msgid "iDEAL"
+msgstr "iDEAL"
+
+msgid "installation wizard"
+msgstr "asistente de instalación"
+
+msgid "myPOS"
+msgstr "myPOS"
+
+msgid "myPOS help"
+msgstr "Ayuda de myPOS"
+
+msgid "myPOS payment failed - %s."
+msgstr "Pago myPOS fallido - %s."
+
+msgid "myPOS refund"
+msgstr "Reembolso myPOS"
+
+msgid "myPOS refund %1$s - %2$s - reason: %3$s"
+msgstr "Reembolso myPOS %1$s - %2$s - motivo: %3$s"
+
+msgid "myPOS refund %1$s - %2$s."
+msgstr "Reembolso myPOS %1$s - %2$s."
+
+msgid "myPOS refund failed: %s"
+msgstr "Reembolso myPOS fallido: %s"
+
+msgid ""
+"myPOS refunds are only allowed on orders whose payment status is « paid » or "
+"« partially refunded »."
+msgstr "Los reembolsos myPOS solo se permiten en pedidos cuyo estado de pago sea «pagado» o «reembolsado parcialmente»."
+
+msgid "no id"
+msgstr "sin id"
+
+msgid "production"
+msgstr "producción"
+
+msgid "remaining"
+msgstr "restante"
+
+msgid "test"
+msgstr "prueba"
+
+msgid "visual tutorial"
+msgstr "tutorial ilustrado"
+
+#: src/Backend/WizardPage.php
+msgid ""
+"Order containing only virtual products, tickets, gift cards, trainings or "
+"donations"
+msgstr "Pedido con solo productos virtuales, entradas, tarjetas regalo, formaciones o donaciones"
+
+#: src/Backend/WizardPage.php
+msgid ""
+"Applied only when every product in the order is virtual, a ticket, a gift "
+"card, a training or a donation. No logistical preparation is required, the "
+"order can be completed automatically."
+msgstr "Se aplica solo cuando todos los productos del pedido son virtuales, una entrada, una tarjeta regalo, una formación o una donación. No se requiere preparación logística, el pedido puede completarse automáticamente."
+
+msgid "myPOS payment cancelled - %s."
+msgstr "Pago myPOS cancelado - %s."
+
+msgid "cancelled by the customer on the myPOS page"
+msgstr "cancelado por el cliente en la página de myPOS"
+
+msgid "payment reversed by myPOS"
+msgstr "pago revertido por myPOS"
+
+msgid "no myPOS notification received within 24 hours"
+msgstr "no se ha recibido ninguna notificación de myPOS en 24 horas"
+
+msgid "myPOS payment"
+msgstr "Pago myPOS"
+
+msgid "Payment request"
+msgstr "Solicitud de pago"
+
+msgid "Sends the customer an e-mail with a secure myPOS payment link. The link stays valid until the order is paid."
+msgstr "Envía al cliente un correo electrónico con un enlace de pago myPOS seguro. El enlace sigue siendo válido hasta que se pague el pedido."
+
+msgid "Last request sent on %1$s to %2$s (%3$d in total)."
+msgstr "Última solicitud enviada el %1$s a %2$s (%3$d en total)."
+
+msgid "Update Pay4All Form (3.2.8 or later) to send payment requests."
+msgstr "Actualice Pay4All Form (3.2.8 o posterior) para enviar solicitudes de pago."
+
+msgid "No valid e-mail address on this order."
+msgstr "No hay ninguna dirección de correo electrónico válida en este pedido."
+
+msgid "Send a payment request to %s?"
+msgstr "¿Enviar una solicitud de pago a %s?"
+
+msgid "Send a payment request"
+msgstr "Enviar una solicitud de pago"
+
+msgid "This order cannot receive a payment request (already paid, refunded or not a myPOS order)."
+msgstr "Este pedido no puede recibir una solicitud de pago (ya pagado, reembolsado o no es un pedido myPOS)."
+
+msgid "The payment request could not be sent - check the e-mail (SMTP) configuration."
+msgstr "No se ha podido enviar la solicitud de pago - compruebe la configuración del correo electrónico (SMTP)."
+
+msgid "myPOS payment request sent to %s."
+msgstr "Solicitud de pago myPOS enviada a %s."
+
+msgid "Payment request sent to %s."
+msgstr "Solicitud de pago enviada a %s."
+
+msgid "The payment cannot be started at the moment. Please try again later or contact us."
+msgstr "El pago no puede iniciarse en este momento. Inténtelo de nuevo más tarde o póngase en contacto con nosotros."
+
+msgid "Payment unavailable"
+msgstr "Pago no disponible"
+
+msgid "Payment request: unable to prepare the myPOS payment (%s)."
+msgstr "Solicitud de pago: no se puede preparar el pago myPOS (%s)."
+
+msgid "The payment had already been made: the order is now marked as paid and no request was sent."
+msgstr "El pago ya se había realizado: el pedido está ahora marcado como pagado y no se ha enviado ninguna solicitud."
+
+msgid "Unable to check the payment with myPOS. No request was sent, please try again."
+msgstr "No se puede comprobar el pago con myPOS. No se ha enviado ninguna solicitud, inténtelo de nuevo."
+
+msgid "Payment check"
+msgstr "Comprobación del pago"
+
+msgid "A myPOS payment is in progress for this order. No request was sent, try again in a few minutes."
+msgstr "Hay un pago myPOS en curso para este pedido. No se ha enviado ninguna solicitud, inténtelo de nuevo en unos minutos."
+
+msgid "Payment request sent to %s. Warning: this order predates the automatic payment check, so it could not be checked with myPOS - make sure in the myPOS merchant portal that it was not already paid."
+msgstr "Solicitud de pago enviada a %s. Atención: este pedido es anterior a la comprobación automática del pago, por lo que no se ha podido comprobar con myPOS - asegúrese en el portal de comerciantes de myPOS de que no se haya pagado ya."
+
+msgid "myPOS status not synchronized"
+msgstr "Estado de myPOS no sincronizado"
+
+msgid "Click below to query myPOS and update the payment status and transaction reference (required for an automatic refund)."
+msgstr "Haga clic a continuación para consultar myPOS y actualizar el estado del pago y la referencia de la transacción (necesaria para un reembolso automático)."
+
+msgid "Check the myPOS payment"
+msgstr "Comprobar el pago myPOS"
+
+msgid "This order cannot be checked (not a myPOS order, or already refunded)."
+msgstr "Este pedido no se puede comprobar (no es un pedido myPOS o ya ha sido reembolsado)."
+
+msgid "myPOS confirms the payment. The transaction reference has been saved on the order."
+msgstr "myPOS confirma el pago. La referencia de la transacción se ha guardado en el pedido."
+
+msgid "Manual check"
+msgstr "Comprobación manual"
+
+msgid "myPOS payment confirmed, the order is marked as paid."
+msgstr "Pago myPOS confirmado, el pedido está marcado como pagado."
+
+msgid "A myPOS payment is in progress for this order (not confirmed yet). Check again in a few minutes."
+msgstr "Hay un pago myPOS en curso para este pedido (aún no confirmado). Vuelva a comprobarlo en unos minutos."
+
+msgid "myPOS reports no completed payment for this order. Nothing to update."
+msgstr "myPOS no indica ningún pago completado para este pedido. Nada que actualizar."
+
+msgid "This order predates the automatic payment check and cannot be checked here. Check it in the myPOS merchant portal."
+msgstr "Este pedido es anterior a la comprobación automática del pago y no puede comprobarse aquí. Compruébelo en el portal de comerciantes de myPOS."
+
+msgid "Unable to check the payment with myPOS. Please try again."
+msgstr "No se puede comprobar el pago con myPOS. Inténtelo de nuevo."
+
+msgid "not found"
+msgstr "no encontrado"
+
+msgid "paid"
+msgstr "pagado"
+
+msgid "pending"
+msgstr "pendiente"
+
+msgid "unsuccessful"
+msgstr "fallido"
+
+msgid "reversed"
+msgstr "revertido"
+
+msgid "answer for another order or amount - ignored"
+msgstr "respuesta para otro pedido u otro importe - ignorada"
+
+msgid "myPOS payment check: %s"
+msgstr "Comprobación del pago myPOS: %s"
+
+msgid "myPOS OrderID %1$s, IPC_Trnref %2$s"
+msgstr "OrderID de myPOS %1$s, IPC_Trnref %2$s"
+
+msgid "myPOS confirms the payment (%s). The transaction reference has been saved on the order."
+msgstr "myPOS confirma el pago (%s). La referencia de la transacción se ha guardado en el pedido."
+
+msgid "myPOS payment confirmed (%s), the order is marked as paid."
+msgstr "Pago myPOS confirmado (%s), el pedido está marcado como pagado."
+
+msgid "myPOS payment request sent to %s from the ticket scan page."
+msgstr "Solicitud de pago myPOS enviada a %s desde la página de escaneo de entradas."
+
+msgid "Last request: %s"
+msgstr "Última solicitud: %s"

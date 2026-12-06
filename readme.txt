@@ -4,7 +4,7 @@ Tags: mypos, payment, woocommerce, gateway, checkout
 Requires at least: 5.9
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.6
+Stable tag: 1.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ Main features:
 * WooCommerce integration: classic checkout, Checkout Blocks and HPOS supported.
 * Pay4All Shop integration: works out of the box with form-based checkouts.
 * Refunds triggered directly from the WooCommerce order screen (native WC refund flow, no custom history).
-* Localized in French, German, Italian and English.
+* Localized in French, German, Italian, English and Spanish.
 * Test / Live mode toggle with locked Test mode when no production Pack is saved.
 
 There is no license fee, no subscription, no domain activation. Install, activate, paste your Configuration Pack, done.
@@ -63,6 +63,10 @@ The plugin makes no other network calls (no analytics, no license server, no thi
 5. Help page - step-by-step guide plus links to the myPOS documentation.
 
 == Changelog ==
+
+= 1.2.0 =
+* Interface traduite en espagnol.
+* Liens vers pay4all.net en espagnol pour les administrateurs hispanophones.
 
 = 1.1.6 =
 * Boutons « Vérifier le paiement » et « Demande de paiement » aussi dans « Livraison & Paiement » (paiement en attente).

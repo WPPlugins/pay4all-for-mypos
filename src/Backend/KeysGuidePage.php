@@ -192,6 +192,7 @@ final class KeysGuidePage {
     private static function current_lang() : string {
         $locale = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
         $code   = strtolower( substr( (string) $locale, 0, 2 ) );
+        if ( $code === 'es' ) { return 'en'; } // No Spanish screenshots : English ones instead.
         return in_array( $code, self::SHIPPED_LANGS, true ) ? $code : 'fr';
     }
 
